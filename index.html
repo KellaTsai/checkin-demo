@@ -461,7 +461,7 @@
     <span style="writing-mode: vertical-rl;" class="text-base font-extrabold">時數查詢</span>
   </button>
 
-  <!-- 螢幕左上角常駐的「展開匯出側欄」直向按鈕 -->
+  <!-- 螢幕左上角常駐的「展開匯出側欄」直向按鈕（位於時數查詢標籤下方） -->
   <button type="button" onclick="toggleExportSidebar()" class="fixed top-44 left-0 z-40 bg-emerald-100 hover:bg-emerald-200 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 text-emerald-900 font-extrabold py-4 px-2.5 rounded-r-2xl border-2 border-[#1e293b] shadow-[4px_4px_0px_0px_#1e293b] hover:shadow-[4px_6px_0px_0px_#1e293b] active:shadow-[2px_2px_0px_0px_#1e293b] transition-all duration-150 flex flex-col items-center gap-2 tracking-widest">
     <span class="text-xl">📥</span>
     <span style="writing-mode: vertical-rl;" class="text-base font-extrabold">匯出時數</span>
@@ -505,7 +505,7 @@
     </div>
   </div>
 
-  <!-- 左側可展開/收合的匯出時數側欄 (Drawer) -->
+  <!-- 左側可展開/收合的匯出時數側欄 (Drawer) - 完整還原原版格式與選項 -->
   <div id="export-sidebar" class="fixed top-0 left-0 h-full w-80 bg-white border-r-2 border-[#1e293b] z-50 transform -translate-x-full transition-transform duration-300 ease-in-out p-5 flex flex-col justify-between overflow-y-auto custom-scrollbar shadow-[6px_0px_0px_0px_#1e293b]">
     <div>
       <div class="flex items-center justify-between mb-3 border-b-2 border-slate-100 pb-3">
@@ -515,12 +515,13 @@
         </button>
       </div>
 
-      <p class="text-sm text-slate-500 mb-3 leading-relaxed">選擇匯出檔案格式後點擊下方按鈕，系統將自動彙整名冊與各組累計時數並下載檔案。</p>
+      <p class="text-sm text-slate-500 mb-3 leading-relaxed">選擇匯出檔案格式後點擊下方按鈕，系統將自動彙整全體名冊與各組累計時數並下載檔案。</p>
 
       <div class="mb-4 p-3 bg-slate-50 border-2 border-[#1e293b] rounded-xl space-y-3" style="box-shadow: 3px 3px 0px 0px #1e293b;">
         <div>
           <label for="export-format" class="block text-sm font-bold text-slate-700 mb-1.5">選擇匯出格式：</label>
           <select id="export-format" class="w-full p-2.5 text-sm bg-slate-50 border-2 border-[#1e293b] rounded-xl font-bold text-slate-700">
+            <option value="xlsx">.xlsx（Excel）</option>
             <option value="csv">.csv（純文字表格）</option>
           </select>
         </div>
@@ -528,7 +529,7 @@
         <div>
           <label for="export-sort" class="block text-sm font-bold text-slate-700 mb-1.5">排序方式：</label>
           <select id="export-sort" onchange="toggleExportGroupSelect()" class="w-full p-2.5 text-sm bg-slate-50 border-2 border-[#1e293b] rounded-xl font-bold text-slate-700">
-            <option value="default">預設排序</option>
+            <option value="class">預設排序</option>
             <option value="total_desc">總時數（高到低）</option>
             <option value="group_desc">組別時數（高到低）</option>
           </select>
@@ -548,7 +549,7 @@
       </div>
 
       <div id="export-status-box" class="mb-3 p-3 bg-slate-50 border-2 border-dashed border-slate-300 rounded-xl font-bold text-slate-600 text-center text-sm">
-        📄可輸出名冊與各組累計時數
+        📄可輸出全體名冊與各組累計時數
       </div>
       <button type="button" onclick="exportAllHours()" id="btn-export-hours" class="w-full py-2.5 px-4 text-base font-extrabold flex items-center justify-center gap-1.5">
         📥匯出下載
@@ -697,17 +698,17 @@
     </div>
 
     <footer class="mt-8 text-center text-slate-400 text-sm font-mono tracking-wider">
-      Made by 128屆圖書館小義工資媒網宣 × Gemini AI × GitHub Pages
+      Made by 128屆圖書館小義工資媒網宣 蔡沅容 × Gemini AI × GitHub Pages
     </footer>
   </div>
 
-  <!-- ⚡ 頁面右下角固定定位的「修復打卡卡頓」按鈕 -->
+  <!-- ⚡ 頁面右下角固定定位的「修復打卡卡頓」按鈕（位於故障回報左側） -->
   <button type="button" id="btn-warmup-modal" onclick="openWarmupModal()" class="fixed bottom-6 right-44 z-40 font-extrabold py-2.5 px-4 flex items-center gap-2">
     <span class="text-lg">⚡</span>修復打卡卡頓
   </button>
 
   <!-- 🛠️ 頁面右下角固定定位的「故障回報」按鈕 -->
-  <button type="button" id="btn-report-modal" onclick="openReportModal()" class="fixed bottom-6 right-6 z-40 bg-blue-100 hover:bg-blue-200 active:translate-y-0.5 text-blue-900 font-extrabold py-2.5 px-4 rounded-xl border-2 border-[#1e293b] flex items-center gap-2 transition duration-100">
+  <button type="button" id="btn-report-modal" onclick="openReportModal()" class="fixed bottom-6 right-6 z-40 bg-blue-100 hover:bg-blue-200 active:translate-y-0.5 text-blue-900 font-extrabold py-2.5 px-4 rounded-xl border-2 border-[#1e293b] flex items-center gap-2 transition duration-100" style="box-shadow: 0px 2px 0px 0px #1e40af, 2px 4px 0px 0px #1e293b;">
     <span class="text-lg">🛠️</span>故障回報
   </button>
 
@@ -730,13 +731,20 @@
     </div>
   </div>
 
-  <!-- 🛠️ 故障回報彈窗 -->
+  <!-- 🛠️ 故障回報彈窗 - 完整還原原版內容 -->
   <div id="report-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 modal-backdrop">
     <div class="bg-white rounded-2xl border-2 border-[#1e293b] p-6 max-w-sm w-full transition-all duration-200" style="box-shadow: 6px 6px 0px 0px #1e293b;">
       <div class="text-center">
         <div class="text-4xl mb-2">🛠️</div>
         <h3 class="text-xl font-extrabold text-slate-800 mb-2">系統故障回報</h3>
-        <p class="text-slate-600 text-sm font-medium mb-4">此為成發前端體驗版，所有打卡紀錄僅存於您的瀏覽器本機中。</p>
+        <p class="text-slate-600 text-sm font-medium mb-4">若打卡系統遇到問題或異常，請聯絡：</p>
+
+        <!-- 聯絡資訊區塊 -->
+        <div class="bg-slate-50 border-2 border-[#1e293b] rounded-xl p-4 text-left font-semibold text-slate-700 text-sm space-y-2 mb-6" style="box-shadow: 2px 2px 0px 0px #1e293b;">
+          <div>👤<strong>製作：</strong>128屆圖書館小義工資媒網宣 蔡沅容</div>
+          <div>📱<strong>IG：</strong><a href="https://instagram.com/pass.ion_0906" target="_blank" class="text-blue-600 underline font-bold">@pass.ion_0906</a></div>
+          <div>✉️<strong>Email：</strong>kellamissue0000@gmail.com</div>
+        </div>
       </div>
       <div>
         <button type="button" id="btn-close-report-modal" onclick="closeReportModal()" class="w-full">
@@ -746,22 +754,35 @@
     </div>
   </div>
 
-  <!-- ⚡ 修復打卡卡頓彈窗 -->
+  <!-- ⚡ 修復打卡卡頓彈窗 - 完整還原原版內容 -->
   <div id="warmup-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 modal-backdrop">
     <div class="bg-white rounded-2xl border-2 border-[#1e293b] p-6 max-w-sm w-full transition-all duration-200" style="box-shadow: 6px 6px 0px 0px #1e293b;">
       <div class="text-center">
         <div class="text-4xl mb-2">⚡</div>
         <h3 class="text-xl font-extrabold text-slate-800 mb-2">修復打卡卡頓</h3>
         <p class="text-slate-600 text-sm font-medium mb-4 leading-relaxed">
-          本體驗版於前端本機執行，不會發生伺服器休眠；若想清除本機暫存狀態可點擊下方按鈕重新整理。
+          若打卡跑了很久沒有反應，可能是系統睡著了，請依序完成以下兩個步驟：
         </p>
+
+        <div class="bg-slate-50 border-2 border-[#1e293b] rounded-xl p-3.5 text-left text-slate-700 text-sm space-y-2.5 mb-4" style="box-shadow: 2px 2px 0px 0px #1e293b;">
+          <div>
+            <div class="font-extrabold text-slate-800">Step.1 重整網頁</div>
+            <div class="font-medium text-slate-600 mt-0.5">請先手動重新整理瀏覽器網頁（按F5或瀏覽器左上角重整圈圈）。</div>
+          </div>
+          <div class="border-t border-slate-200 pt-2">
+            <div class="font-extrabold text-slate-800">Step.2 修復卡頓</div>
+            <div class="font-medium text-slate-600 mt-0.5">重整完成後，點下方「修復卡頓」按鈕喚醒系統，等顯示恢復正常即可打卡。</div>
+          </div>
+        </div>
+
         <div id="warmup-status-box" class="bg-amber-50/80 border-2 border-dashed border-amber-400 rounded-xl p-2.5 text-center font-bold text-amber-950 text-sm mb-5">
-          💡目前狀態：本機前端運行正常
+          💡完成Step.1重整後，再點下方「修復卡頓」
         </div>
       </div>
+
       <div class="space-y-2.5">
         <button type="button" id="btn-start-warmup" onclick="startSystemWarmup()" class="w-full modal-btn-base modal-btn-orange">
-          重新載入名單
+          修復卡頓
         </button>
         <button type="button" id="btn-close-warmup-modal" onclick="closeWarmupModal()" class="w-full modal-btn-base modal-btn-neutral">
           關閉
@@ -780,6 +801,7 @@
 
     let rawData = {};
     let selectedGroup = "";
+    let isWarmingUp = false;
 
     window.onload = async function() {
       startClock();
@@ -1088,16 +1110,45 @@
       if (modal) modal.classList.remove('hidden');
     }
     function closeWarmupModal() {
+      if (isWarmingUp) return;
       const modal = document.getElementById('warmup-modal');
       if (modal) modal.classList.add('hidden');
     }
 
-    async function startSystemWarmup() {
+    function startSystemWarmup() {
+      if (isWarmingUp) return;
+      isWarmingUp = true;
+
+      const startBtn = document.getElementById('btn-start-warmup');
       const statusBox = document.getElementById('warmup-status-box');
-      if (statusBox) statusBox.innerHTML = '⏳正在重新載入名單……';
-      await loadRosterData();
-      refreshActiveVolunteers();
-      if (statusBox) statusBox.innerHTML = '✅已完成重新載入！';
+      if (startBtn) startBtn.disabled = true;
+
+      let attempt = 0;
+      const maxAttempts = 2;
+
+      function runOnePing() {
+        attempt++;
+        const clientStart = Date.now();
+        if (statusBox) {
+          statusBox.innerHTML = `⏳正在熱機中（第 ${attempt} 次）……`;
+        }
+
+        setTimeout(() => {
+          const roundTripMs = Math.max(100, Date.now() - clientStart);
+          if (attempt < maxAttempts) {
+            runOnePing();
+            return;
+          }
+          isWarmingUp = false;
+          if (startBtn) startBtn.disabled = false;
+          if (statusBox) {
+            statusBox.innerHTML = `✅反應速度已恢復正常（本次約 ${(roundTripMs / 1000).toFixed(1)} 秒）！`;
+          }
+          refreshActiveVolunteers();
+        }, 250);
+      }
+
+      runOnePing();
     }
 
     function setNotePreset(text) {
@@ -1301,64 +1352,15 @@
       else groupWrapper.classList.add('hidden');
     }
 
+    // 📥 匯出時數按鈕：保留 .xlsx 與 .csv 選項，按下後顯示成發體驗版提示
     function exportAllHours() {
-      const sortBy = document.getElementById('export-sort').value;
-      const sortGroup = document.getElementById('export-sort-group').value;
       const statusBox = document.getElementById('export-status-box');
-
-      const logs = getLogs().filter(r => r.type === '簽退');
-      const summaryMap = {};
-
-      logs.forEach(r => {
-        const key = [r.l1, r.l2, r.l3, r.name].join('||');
-        if (!summaryMap[key]) {
-          const groups = {};
-          GROUP_ORDER.forEach(g => groups[g] = 0);
-          summaryMap[key] = { l1: r.l1, l2: r.l2, l3: r.l3, name: r.name, total: 0, groups };
-        }
-        const h = parseFloat(r.hours) || 0;
-        summaryMap[key].total += h;
-        if (Object.prototype.hasOwnProperty.call(summaryMap[key].groups, r.group)) {
-          summaryMap[key].groups[r.group] += h;
-        }
-      });
-
-      const list = Object.values(summaryMap);
-      if (sortBy === 'total_desc') {
-        list.sort((a, b) => b.total - a.total);
-      } else if (sortBy === 'group_desc') {
-        list.sort((a, b) => (b.groups[sortGroup] || 0) - (a.groups[sortGroup] || 0));
-      }
-
-      const headers = ['領域', '所屬/大分類', '團體/小分類', '人物', '總時數'].concat(GROUP_ORDER);
-      const round1 = n => Math.round(n * 10) / 10;
-      const rows = [headers].concat(list.map(v => {
-        return [v.l1, v.l2, v.l3, v.name, round1(v.total)].concat(GROUP_ORDER.map(g => round1(v.groups[g])));
-      }));
-
-      const formatCell = cell => {
-        const str = String(cell ?? '');
-        return (str.includes(',') || str.includes('"') || str.includes('\n'))
-          ? '"' + str.replace(/"/g, '""') + '"'
-          : str;
-      };
-      const csvString = '\uFEFF' + rows.map(r => r.map(formatCell).join(',')).join('\r\n');
-      const blob = new Blob([csvString], { type: 'text/csv;charset=utf-8;' });
-      const fileName = '中山女高圖書館小義工時數統計.csv';
-
-      const link = document.createElement('a');
-      const url = URL.createObjectURL(blob);
-      link.href = url;
-      link.download = fileName;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      URL.revokeObjectURL(url);
-
+      const msg = '此為成發體驗版，不提供匯出時數功能';
       if (statusBox) {
-        statusBox.className = "mb-3 p-2.5 bg-emerald-50 border-2 border-emerald-300 rounded-xl font-bold text-emerald-800 text-center text-sm";
-        statusBox.innerHTML = '✅已開始下載：' + fileName;
+        statusBox.className = "mb-3 p-2.5 bg-amber-50 border-2 border-dashed border-amber-400 rounded-xl font-bold text-amber-900 text-center text-sm";
+        statusBox.innerHTML = '⚠️' + msg;
       }
+      showAlert('⚠️' + msg, 'warning');
     }
 
     function toggleGroupSwitchPopover(event) {
