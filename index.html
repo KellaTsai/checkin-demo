@@ -1,11 +1,10 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>中山女高圖書館小義工打卡系統</title>
   <script src="https://cdn.tailwindcss.com"></script>
-
   <style>
     /* 1. 全域背景：極具學院氣質的溫柔淺莫蘭迪綠 */
     body {
@@ -104,7 +103,8 @@
     }
 
     /* 6-1. 查詢累積時數與故障回報按鈕 */
-    #btn-query-hours {
+    #btn-query-hours,
+    #btn-report-modal {
       background: #dbeafe !important;
       color: #1e3a8a !important;
       border: 2px solid #1e293b !important;
@@ -113,12 +113,14 @@
       transform: translateY(-1px);
       transition: all 0.1s ease !important;
     }
-    #btn-query-hours:hover {
+    #btn-query-hours:hover,
+    #btn-report-modal:hover {
       background: #bfdbfe !important;
       transform: translateY(-2px);
       box-shadow: 0px 3px 0px 0px #1e40af, 2px 5px 0px 0px #1e293b !important;
     }
-    #btn-query-hours:active {
+    #btn-query-hours:active,
+    #btn-report-modal:active {
       transform: translateY(1px) !important;
       box-shadow: 0px 0px 0px 0px #1e40af, 1px 1px 0px 0px #1e293b !important;
     }
@@ -155,6 +157,7 @@
       transform: translateY(-1px);
       transition: all 0.1s ease !important;
     }
+
     .modal-btn-neutral {
       background: #f1f5f9 !important;
       color: #000000 !important;
@@ -169,6 +172,7 @@
       transform: translateY(1px) !important;
       box-shadow: 0px 0px 0px 0px #64748b, 1px 2px 0px 0px #1e293b !important;
     }
+
     .modal-btn-orange {
       background: #fb923c !important;
       color: #000000 !important;
@@ -224,7 +228,9 @@
       opacity: 0.4 !important;
       pointer-events: none !important;
     }
-    #group-switch-popover { z-index: 60; }
+    #group-switch-popover {
+      z-index: 60;
+    }
     #btn-switch-group:hover {
       background: #c7d2fe !important;
       transform: translateY(-3px);
@@ -235,6 +241,7 @@
       box-shadow: 0px 0px 0px 0px #4338ca, 1px 2px 0px 0px #1e293b !important;
     }
 
+    /* 向上延伸懸浮組別表選項 */
     .group-switch-option {
       width: 100%;
       text-align: left;
@@ -314,7 +321,9 @@
     }
 
     /* 滾動條樣式 */
-    .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+    }
     .custom-scrollbar::-webkit-scrollbar-thumb {
       background: #1e293b;
       border-radius: 999px;
@@ -347,7 +356,8 @@
       box-shadow: 0px 0px 0px 0px #9f1239, 1px 2px 0px 0px #1e293b !important;
     }
 
-    #btn-cancel-bulk-checkout {
+    #btn-cancel-bulk-checkout,
+    #btn-close-report-modal {
       background: #f1f5f9 !important;
       color: #000000 !important;
       border: 2px solid #1e293b !important;
@@ -358,12 +368,14 @@
       transform: translateY(-1px);
       transition: all 0.1s ease !important;
     }
-    #btn-cancel-bulk-checkout:hover {
+    #btn-cancel-bulk-checkout:hover,
+    #btn-close-report-modal:hover {
       background: #e2e8f0 !important;
       transform: translateY(-2px);
       box-shadow: 0px 4px 0px 0px #64748b, 2px 6px 0px 0px #1e293b !important;
     }
-    #btn-cancel-bulk-checkout:active {
+    #btn-cancel-bulk-checkout:active,
+    #btn-close-report-modal:active {
       transform: translateY(1px) !important;
       box-shadow: 0px 0px 0px 0px #64748b, 1px 2px 0px 0px #1e293b !important;
     }
@@ -427,8 +439,9 @@
       -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") no-repeat center / contain;
       mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") no-repeat center / contain;
     }
-    input[type="checkbox"]:checked::before { transform: scale(1); }
-
+    input[type="checkbox"]:checked::before {
+      transform: scale(1);
+    }
     #query-group-all:checked,
     .query-group-item:checked {
       background-color: #2563eb !important;
@@ -502,7 +515,7 @@
         </button>
       </div>
 
-      <p class="text-sm text-slate-500 mb-3 leading-relaxed">選擇匯出檔案格式後點擊下方按鈕，系統將自動彙整本機體驗紀錄並下載檔案。</p>
+      <p class="text-sm text-slate-500 mb-3 leading-relaxed">選擇匯出檔案格式後點擊下方按鈕，系統將自動彙整名冊與各組累計時數並下載檔案。</p>
 
       <div class="mb-4 p-3 bg-slate-50 border-2 border-[#1e293b] rounded-xl space-y-3" style="box-shadow: 3px 3px 0px 0px #1e293b;">
         <div>
@@ -515,7 +528,7 @@
         <div>
           <label for="export-sort" class="block text-sm font-bold text-slate-700 mb-1.5">排序方式：</label>
           <select id="export-sort" onchange="toggleExportGroupSelect()" class="w-full p-2.5 text-sm bg-slate-50 border-2 border-[#1e293b] rounded-xl font-bold text-slate-700">
-            <option value="class">預設排序</option>
+            <option value="default">預設排序</option>
             <option value="total_desc">總時數（高到低）</option>
             <option value="group_desc">組別時數（高到低）</option>
           </select>
@@ -535,7 +548,7 @@
       </div>
 
       <div id="export-status-box" class="mb-3 p-3 bg-slate-50 border-2 border-dashed border-slate-300 rounded-xl font-bold text-slate-600 text-center text-sm">
-        📄可輸出全體名冊與各組累計時數
+        📄可輸出名冊與各組累計時數
       </div>
       <button type="button" onclick="exportAllHours()" id="btn-export-hours" class="w-full py-2.5 px-4 text-base font-extrabold flex items-center justify-center gap-1.5">
         📥匯出下載
@@ -550,7 +563,6 @@
       <p class="text-slate-400 mt-2 text-lg font-mono tracking-wider" id="live-clock">載入時間中……</p>
     </header>
 
-    <!-- 7 欄配比本體 -->
     <div class="grid grid-cols-1 md:grid-cols-7 gap-6">
       <!-- 左側：填寫打卡資料 -->
       <div class="md:col-span-4 bg-white rounded-2xl border-2 border-[#1e293b] p-6 transition-all duration-200" style="box-shadow: 6px 6px 0px 0px #1e293b;">
@@ -565,34 +577,33 @@
 
         <div class="space-y-4">
           <div>
-            <label class="block text-sm font-medium text-slate-500 mb-1.5">1. 選擇分類</label>
+            <label class="block text-sm font-medium text-slate-500 mb-1.5">1. 領域</label>
             <select id="select-l1" class="w-full text-lg p-3 bg-slate-50/50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 focus:outline-none transition text-slate-700 disabled:opacity-50" disabled>
-              <option value="">-- 請選擇分類 --</option>
+              <option value="">-- 請選擇領域 --</option>
             </select>
           </div>
 
           <div>
-            <label class="block text-sm font-medium text-slate-500 mb-1.5">2. 選擇所屬／大分類</label>
+            <label class="block text-sm font-medium text-slate-500 mb-1.5">2. 所屬／大分類</label>
             <select id="select-l2" class="w-full text-lg p-3 bg-slate-50/50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 focus:outline-none transition text-slate-700 disabled:opacity-50" disabled>
               <option value="">-- 請先選擇上一層 --</option>
             </select>
           </div>
 
           <div>
-            <label class="block text-sm font-medium text-slate-500 mb-1.5">3. 選擇團體／小分類</label>
+            <label class="block text-sm font-medium text-slate-500 mb-1.5">3. 團體／小分類</label>
             <select id="select-l3" class="w-full text-lg p-3 bg-slate-50/50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 focus:outline-none transition text-slate-700 disabled:opacity-50" disabled>
               <option value="">-- 請先選擇上一層 --</option>
             </select>
           </div>
 
           <div>
-            <label class="block text-sm font-medium text-slate-500 mb-1.5">4. 選擇人物</label>
+            <label class="block text-sm font-medium text-slate-500 mb-1.5">4. 人物</label>
             <select id="select-l4" class="w-full text-lg p-3 bg-slate-50/50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 focus:outline-none transition text-slate-700 disabled:opacity-50" disabled>
               <option value="">-- 請先選擇上一層 --</option>
             </select>
           </div>
 
-          <!-- 選擇工作組別按鈕區塊 -->
           <div>
             <label class="block text-sm font-medium text-slate-500 mb-1.5">5. 選擇工作組別</label>
             <div class="space-y-2">
@@ -612,17 +623,27 @@
           <div>
             <label class="block text-sm font-medium text-slate-500 mb-1.5">備註（選填）</label>
             <div class="flex gap-2 mb-2 flex-wrap">
-              <button type="button" onclick="setNotePreset('調班')" class="bg-slate-100 text-black hover:bg-slate-200 border border-slate-300 font-semibold py-1 px-3 rounded-lg text-xs transition active:scale-95">📅調班</button>
-              <button type="button" onclick="setNotePreset('開會')" class="bg-slate-100 text-black hover:bg-slate-200 border border-slate-300 font-semibold py-1 px-3 rounded-lg text-xs transition active:scale-95">💼開會</button>
-              <button type="button" onclick="setNotePreset('書展')" class="bg-slate-100 text-black hover:bg-slate-200 border border-slate-300 font-semibold py-1 px-3 rounded-lg text-xs transition active:scale-95">📚書展</button>
+              <button type="button" onclick="setNotePreset('調班')" class="bg-slate-100 text-black hover:bg-slate-200 border border-slate-300 font-semibold py-1 px-3 rounded-lg text-xs transition active:scale-95">
+                📅調班
+              </button>
+              <button type="button" onclick="setNotePreset('開會')" class="bg-slate-100 text-black hover:bg-slate-200 border border-slate-300 font-semibold py-1 px-3 rounded-lg text-xs transition active:scale-95">
+                💼開會
+              </button>
+              <button type="button" onclick="setNotePreset('書展')" class="bg-slate-100 text-black hover:bg-slate-200 border border-slate-300 font-semibold py-1 px-3 rounded-lg text-xs transition active:scale-95">
+                📚書展
+              </button>
             </div>
             <input type="text" id="input-note" placeholder="備註（選填）" class="w-full text-lg p-3 bg-slate-50/50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 focus:outline-none transition text-slate-700 placeholder-slate-400">
           </div>
         </div>
 
         <div class="grid grid-cols-2 gap-4 mt-6">
-          <button id="btn-checkin" onclick="doAction('checkin')" class="bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-black font-bold py-4 px-6 rounded-xl text-xl shadow-sm transition duration-150 disabled:opacity-40 disabled:pointer-events-none">✅上班</button>
-          <button id="btn-checkout" onclick="doAction('checkout')" class="bg-rose-600 hover:bg-rose-700 active:scale-95 text-black font-bold py-4 px-6 rounded-xl text-xl shadow-sm transition duration-150 disabled:opacity-40 disabled:pointer-events-none">⛔下班</button>
+          <button id="btn-checkin" onclick="doAction('checkin')" class="bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-black font-bold py-4 px-6 rounded-xl text-xl shadow-sm transition duration-150 disabled:opacity-40 disabled:pointer-events-none">
+            ✅上班
+          </button>
+          <button id="btn-checkout" onclick="doAction('checkout')" class="bg-rose-600 hover:bg-rose-700 active:scale-95 text-black font-bold py-4 px-6 rounded-xl text-xl shadow-sm transition duration-150 disabled:opacity-40 disabled:pointer-events-none">
+            ⛔下班
+          </button>
         </div>
       </div>
 
@@ -631,8 +652,12 @@
         <div class="flex items-center justify-between gap-2 mb-3">
           <h3 class="text-xl font-bold text-slate-700 flex items-center gap-2 truncate">📌目前上班中的小義工</h3>
           <div class="flex items-center gap-2 shrink-0">
-            <button type="button" onclick="clearBulkSelection()" id="btn-clear-selection" class="px-3 h-9 rounded-[10px] text-sm font-extrabold flex items-center justify-center whitespace-nowrap" disabled>清除選取</button>
-            <button type="button" onclick="refreshActiveVolunteers()" title="重新整理名單" id="btn-refresh-list" class="w-9 h-9 rounded-[10px] flex items-center justify-center">
+            <button type="button" onclick="clearBulkSelection()" id="btn-clear-selection"
+              class="px-3 h-9 rounded-[10px] text-sm font-extrabold flex items-center justify-center whitespace-nowrap" disabled>
+              清除選取
+            </button>
+            <button type="button" onclick="refreshActiveVolunteers()" title="重新整理名單" id="btn-refresh-list"
+              class="w-9 h-9 rounded-[10px] flex items-center justify-center">
               <svg id="refresh-icon" class="w-4 h-4 transition-transform duration-500 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
               </svg>
@@ -660,27 +685,33 @@
           </div>
 
           <div class="flex items-stretch gap-2.5">
-            <button id="btn-switch-group" type="button" onclick="toggleGroupSwitchPopover(event)" class="w-1/3 font-extrabold py-3.5 px-2.5 rounded-xl text-base flex items-center justify-center gap-1 whitespace-nowrap disabled:opacity-40 disabled:pointer-events-none">🔄切換組別</button>
-            <button id="btn-bulk-checkout" onclick="doBulkCheckOut()" class="w-2/3 bg-rose-100 hover:bg-rose-200 active:translate-y-0.5 text-black border-2 border-[#1e293b] font-extrabold py-3.5 px-4 rounded-xl text-base transition duration-100 disabled:opacity-40 disabled:pointer-events-none flex items-center justify-center gap-2" style="box-shadow: 3px 3px 0px 0px #1e293b;">🧹一鍵下班</button>
+            <button id="btn-switch-group" type="button" onclick="toggleGroupSwitchPopover(event)" class="w-1/3 font-extrabold py-3.5 px-2.5 rounded-xl text-base flex items-center justify-center gap-1 whitespace-nowrap disabled:opacity-40 disabled:pointer-events-none">
+              🔄切換組別
+            </button>
+            <button id="btn-bulk-checkout" onclick="doBulkCheckOut()" class="w-2/3 bg-rose-100 hover:bg-rose-200 active:translate-y-0.5 text-black border-2 border-[#1e293b] font-extrabold py-3.5 px-4 rounded-xl text-base transition duration-100 disabled:opacity-40 disabled:pointer-events-none flex items-center justify-center gap-2" style="box-shadow: 3px 3px 0px 0px #1e293b;">
+              🧹一鍵下班
+            </button>
           </div>
         </div>
       </div>
     </div>
 
     <footer class="mt-8 text-center text-slate-400 text-sm font-mono tracking-wider">
-      Made by 128屆圖書館小義工資媒網宣 × GitHub Pages Demo
+      Made by 128屆圖書館小義工資媒網宣 × Gemini AI × GitHub Pages
     </footer>
   </div>
 
-  <!-- 右下角按鈕 -->
+  <!-- ⚡ 頁面右下角固定定位的「修復打卡卡頓」按鈕 -->
   <button type="button" id="btn-warmup-modal" onclick="openWarmupModal()" class="fixed bottom-6 right-44 z-40 font-extrabold py-2.5 px-4 flex items-center gap-2">
     <span class="text-lg">⚡</span>修復打卡卡頓
   </button>
-  <button type="button" id="btn-query-hours" onclick="openReportModal()" class="fixed bottom-6 right-6 z-40 bg-blue-100 hover:bg-blue-200 active:translate-y-0.5 text-blue-900 font-extrabold py-2.5 px-4 rounded-xl border-2 border-[#1e293b] flex items-center gap-2 transition duration-100" style="box-shadow: 0px 2px 0px 0px #1e40af, 2px 4px 0px 0px #1e293b;">
+
+  <!-- 🛠️ 頁面右下角固定定位的「故障回報」按鈕 -->
+  <button type="button" id="btn-report-modal" onclick="openReportModal()" class="fixed bottom-6 right-6 z-40 bg-blue-100 hover:bg-blue-200 active:translate-y-0.5 text-blue-900 font-extrabold py-2.5 px-4 rounded-xl border-2 border-[#1e293b] flex items-center gap-2 transition duration-100">
     <span class="text-lg">🛠️</span>故障回報
   </button>
 
-  <!-- 一鍵下班彈窗 -->
+  <!-- 自訂一鍵下班 UI 彈窗 -->
   <div id="confirm-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 modal-backdrop">
     <div class="bg-white rounded-2xl border-2 border-[#1e293b] p-6 max-w-sm w-full transition-all duration-200" style="box-shadow: 6px 6px 0px 0px #1e293b;">
       <div class="text-center">
@@ -689,76 +720,74 @@
         <p id="bulk-confirm-desc" class="text-slate-600 text-sm font-medium mb-6">將讓目前所有上班中的小義工全部打卡簽退。</p>
       </div>
       <div class="flex gap-3">
-        <button id="btn-cancel-bulk-checkout" onclick="closeConfirmModal()" class="flex-1">取消</button>
-        <button id="btn-confirm-bulk-checkout" onclick="confirmBulkCheckOut()" class="flex-1">確定下班</button>
+        <button id="btn-cancel-bulk-checkout" onclick="closeConfirmModal()" class="flex-1">
+          取消
+        </button>
+        <button id="btn-confirm-bulk-checkout" onclick="confirmBulkCheckOut()" class="flex-1">
+          確定下班
+        </button>
       </div>
     </div>
   </div>
 
-  <!-- 故障回報彈窗 -->
+  <!-- 🛠️ 故障回報彈窗 -->
   <div id="report-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 modal-backdrop">
     <div class="bg-white rounded-2xl border-2 border-[#1e293b] p-6 max-w-sm w-full transition-all duration-200" style="box-shadow: 6px 6px 0px 0px #1e293b;">
       <div class="text-center">
         <div class="text-4xl mb-2">🛠️</div>
         <h3 class="text-xl font-extrabold text-slate-800 mb-2">系統故障回報</h3>
-        <p class="text-slate-600 text-sm font-medium mb-4">成發示意版採用本機模擬，若名單載入異常請聯絡：</p>
-        <div class="bg-slate-50 border-2 border-[#1e293b] rounded-xl p-4 text-left font-semibold text-slate-700 text-sm space-y-2 mb-6" style="box-shadow: 2px 2px 0px 0px #1e293b;">
-          <div>📱<strong>IG：</strong><a href="https://instagram.com/pass.ion_0906" target="_blank" class="text-blue-600 underline font-bold">@pass.ion_0906</a></div>
-          <div>✉️<strong>Email：</strong>kellamissue0000@gmail.com</div>
-        </div>
+        <p class="text-slate-600 text-sm font-medium mb-4">此為成發前端體驗版，所有打卡紀錄僅存於您的瀏覽器本機中。</p>
       </div>
-      <button type="button" id="btn-cancel-bulk-checkout" onclick="closeReportModal()" class="w-full">關閉</button>
+      <div>
+        <button type="button" id="btn-close-report-modal" onclick="closeReportModal()" class="w-full">
+          關閉
+        </button>
+      </div>
     </div>
   </div>
 
-  <!-- 修復打卡卡頓彈窗 -->
+  <!-- ⚡ 修復打卡卡頓彈窗 -->
   <div id="warmup-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 modal-backdrop">
     <div class="bg-white rounded-2xl border-2 border-[#1e293b] p-6 max-w-sm w-full transition-all duration-200" style="box-shadow: 6px 6px 0px 0px #1e293b;">
       <div class="text-center">
         <div class="text-4xl mb-2">⚡</div>
         <h3 class="text-xl font-extrabold text-slate-800 mb-2">修復打卡卡頓</h3>
         <p class="text-slate-600 text-sm font-medium mb-4 leading-relaxed">
-          若畫面或名單有殘留，可依序完成以下步驟：
+          本體驗版於前端本機執行，不會發生伺服器休眠；若想清除本機暫存狀態可點擊下方按鈕重新整理。
         </p>
-        <div class="bg-slate-50 border-2 border-[#1e293b] rounded-xl p-3.5 text-left text-slate-700 text-sm space-y-2.5 mb-4" style="box-shadow: 2px 2px 0px 0px #1e293b;">
-          <div>
-            <div class="font-extrabold text-slate-800">Step.1 重整網頁</div>
-            <div class="font-medium text-slate-600 mt-0.5">按 F5 或重新整理瀏覽器。</div>
-          </div>
-          <div class="border-t border-slate-200 pt-2">
-            <div class="font-extrabold text-slate-800">Step.2 重新同步名單</div>
-            <div class="font-medium text-slate-600 mt-0.5">點下方按鈕重新抓取 CSV 名單並刷新狀態。</div>
-          </div>
-        </div>
         <div id="warmup-status-box" class="bg-amber-50/80 border-2 border-dashed border-amber-400 rounded-xl p-2.5 text-center font-bold text-amber-950 text-sm mb-5">
-          💡點擊下方按鈕即可重新同步
+          💡目前狀態：本機前端運行正常
         </div>
       </div>
       <div class="space-y-2.5">
-        <button type="button" id="btn-start-warmup" onclick="startSystemWarmup()" class="w-full modal-btn-base modal-btn-orange">修復卡頓</button>
-        <button type="button" id="btn-close-warmup-modal" onclick="closeWarmupModal()" class="w-full modal-btn-base modal-btn-neutral">關閉</button>
+        <button type="button" id="btn-start-warmup" onclick="startSystemWarmup()" class="w-full modal-btn-base modal-btn-orange">
+          重新載入名單
+        </button>
+        <button type="button" id="btn-close-warmup-modal" onclick="closeWarmupModal()" class="w-full modal-btn-base modal-btn-neutral">
+          關閉
+        </button>
       </div>
     </div>
   </div>
 
   <script>
-    // 填入 Google 試算表「發佈到網路」的 CSV 連結（4 欄：分類, 所屬/大分類, 團體/小分類, 人物）
+    // 請填入 Google 試算表「發佈到網路」產生的 CSV 連結（4 欄：領域, 所屬/大分類, 團體/小分類, 人物）
     const ROSTER_CSV_URL = "";
 
-    const STORAGE_ACTIVE_KEY = "demo_roster_active_v1";
-    const STORAGE_LOGS_KEY   = "demo_roster_logs_v1";
+    const STORAGE_ACTIVE_KEY = "lib_demo_active_v1";
+    const STORAGE_LOG_KEY    = "lib_demo_logs_v1";
+    const GROUP_ORDER = ['流通櫃台組', '自主學習組', '書展組', '國際交流組', '校史室組', '資媒網宣組'];
 
-    let rosterTree = {};
+    let rawData = {};
     let selectedGroup = "";
-    let isWarmingUp = false;
 
     window.onload = async function() {
       startClock();
       refreshActiveVolunteers();
-      await loadRosterFromCsv();
+      await loadRosterData();
     };
 
-    function parseCsv(text) {
+    function parseCsvText(text) {
       const rows = [];
       let row = [], cur = "", inQuotes = false;
       for (let i = 0; i < text.length; i++) {
@@ -784,281 +813,358 @@
       return rows;
     }
 
-    async function loadRosterFromCsv() {
-      rosterTree = {};
+    function buildRosterTree(rows) {
+      const tree = {};
+      rows.forEach((r, idx) => {
+        if (!Array.isArray(r) || r.length < 4) return;
+        const l1 = String(r[0] || '').trim();
+        const l2 = String(r[1] || '').trim();
+        const l3 = String(r[2] || '').trim();
+        const l4 = String(r[3] || '').trim();
+        if (!l1 || !l2 || !l3 || !l4) return;
+        if (idx === 0 && (l1 === '分類' || l1 === '領域' || l1.toLowerCase() === 'category')) return;
+
+        if (!tree[l1]) tree[l1] = {};
+        if (!tree[l1][l2]) tree[l1][l2] = {};
+        if (!tree[l1][l2][l3]) tree[l1][l2][l3] = [];
+        if (tree[l1][l2][l3].indexOf(l4) === -1) tree[l1][l2][l3].push(l4);
+      });
+      return tree;
+    }
+
+    async function loadRosterData() {
       if (!ROSTER_CSV_URL) {
+        rawData = {};
         initDropdowns();
         return;
       }
       try {
-        const res = await fetch(ROSTER_CSV_URL, { cache: "no-store" });
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        const rows = parseCsv(await res.text());
-        rows.forEach((r, idx) => {
-          if (!Array.isArray(r) || r.length < 4) return;
-          const l1 = String(r[0] || "").trim();
-          const l2 = String(r[1] || "").trim();
-          const l3 = String(r[2] || "").trim();
-          const l4 = String(r[3] || "").trim();
-          if (!l1 || !l2 || !l3 || !l4) return;
-          if (idx === 0 && (l1 === "分類" || l1.toLowerCase() === "category")) return;
-
-          if (!rosterTree[l1]) rosterTree[l1] = {};
-          if (!rosterTree[l1][l2]) rosterTree[l1][l2] = {};
-          if (!rosterTree[l1][l2][l3]) rosterTree[l1][l2][l3] = [];
-          if (rosterTree[l1][l2][l3].indexOf(l4) === -1) rosterTree[l1][l2][l3].push(l4);
-        });
+        const res = await fetch(ROSTER_CSV_URL, { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const csv = await res.text();
+        rawData = buildRosterTree(parseCsvText(csv));
+        initDropdowns();
       } catch (err) {
-        showAlert("❌無法載入名冊：" + err.message, "error");
+        showAlert('❌無法載入名冊：' + err.message, 'error');
       }
-      initDropdowns();
     }
 
     function initDropdowns() {
-      const s1 = document.getElementById("select-l1");
-      const s2 = document.getElementById("select-l2");
-      const s3 = document.getElementById("select-l3");
-      const s4 = document.getElementById("select-l4");
+      const s1 = document.getElementById('select-l1');
+      const s2 = document.getElementById('select-l2');
+      const s3 = document.getElementById('select-l3');
+      const s4 = document.getElementById('select-l4');
       if (!s1) return;
 
-      s1.innerHTML = '<option value="">-- 請選擇分類 --</option>';
+      s1.innerHTML = '<option value="">-- 請選擇領域 --</option>';
       s2.innerHTML = '<option value="">-- 請先選擇上一層 --</option>';
       s3.innerHTML = '<option value="">-- 請先選擇上一層 --</option>';
       s4.innerHTML = '<option value="">-- 請先選擇上一層 --</option>';
-      s1.disabled = true; s2.disabled = true; s3.disabled = true; s4.disabled = true;
 
-      Object.keys(rosterTree).forEach(k => s1.options.add(new Option(k, k)));
-      s1.disabled = false;
+      s1.disabled = true;
+      s2.disabled = true;
+      s3.disabled = true;
+      s4.disabled = true;
+
+      const keys = Object.keys(rawData);
+      keys.forEach(k => s1.options.add(new Option(k, k)));
+      if (keys.length > 0) s1.disabled = false;
 
       s1.onchange = function() {
         s2.innerHTML = '<option value="">-- 請先選擇上一層 --</option>';
         s3.innerHTML = '<option value="">-- 請先選擇上一層 --</option>';
         s4.innerHTML = '<option value="">-- 請先選擇上一層 --</option>';
-        s2.disabled = true; s3.disabled = true; s4.disabled = true;
-        if (!this.value || !rosterTree[this.value]) return;
-        Object.keys(rosterTree[this.value]).forEach(k => s2.options.add(new Option(k, k)));
+        s2.disabled = true;
+        s3.disabled = true;
+        s4.disabled = true;
+        if (!this.value || !rawData[this.value]) return;
+
+        Object.keys(rawData[this.value]).forEach(k => s2.options.add(new Option(k, k)));
         s2.disabled = false;
       };
 
       s2.onchange = function() {
         s3.innerHTML = '<option value="">-- 請先選擇上一層 --</option>';
         s4.innerHTML = '<option value="">-- 請先選擇上一層 --</option>';
-        s3.disabled = true; s4.disabled = true;
-        if (!s1.value || !this.value || !rosterTree[s1.value][this.value]) return;
-        Object.keys(rosterTree[s1.value][this.value]).forEach(k => s3.options.add(new Option(k, k)));
+        s3.disabled = true;
+        s4.disabled = true;
+        if (!this.value || !rawData[s1.value] || !rawData[s1.value][this.value]) return;
+
+        Object.keys(rawData[s1.value][this.value]).forEach(k => s3.options.add(new Option(k, k)));
         s3.disabled = false;
       };
 
       s3.onchange = function() {
         s4.innerHTML = '<option value="">-- 請先選擇上一層 --</option>';
         s4.disabled = true;
-        if (!s1.value || !s2.value || !this.value || !rosterTree[s1.value][s2.value][this.value]) return;
-        rosterTree[s1.value][s2.value][this.value].forEach(n => s4.options.add(new Option(n, n)));
+        if (!this.value || !rawData[s1.value] || !rawData[s1.value][s2.value] || !rawData[s1.value][s2.value][this.value]) return;
+
+        rawData[s1.value][s2.value][this.value].forEach(n => s4.options.add(new Option(n, n)));
         s4.disabled = false;
       };
     }
 
-    function getActiveStore() {
-      try { return JSON.parse(localStorage.getItem(STORAGE_ACTIVE_KEY) || "[]"); }
+    function getActiveList() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_ACTIVE_KEY) || '[]'); }
       catch (_) { return []; }
     }
-    function setActiveStore(list) {
+    function saveActiveList(list) {
       localStorage.setItem(STORAGE_ACTIVE_KEY, JSON.stringify(list));
     }
-    function getLogsStore() {
-      try { return JSON.parse(localStorage.getItem(STORAGE_LOGS_KEY) || "[]"); }
+    function getLogs() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_LOG_KEY) || '[]'); }
       catch (_) { return []; }
     }
-    function appendLogStore(entry) {
-      const logs = getLogsStore();
-      logs.push(entry);
-      localStorage.setItem(STORAGE_LOGS_KEY, JSON.stringify(logs));
+    function saveLogs(logs) {
+      localStorage.setItem(STORAGE_LOG_KEY, JSON.stringify(logs));
+    }
+
+    function formatTimeNow() {
+      const now = new Date();
+      return String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+    }
+
+    function calculateHours(checkinTimeStr) {
+      if (!checkinTimeStr) return 0;
+      const parts = String(checkinTimeStr).split(':');
+      if (parts.length !== 2) return 0;
+      const now = new Date();
+      const checkin = new Date(now);
+      checkin.setHours(parseInt(parts[0], 10), parseInt(parts[1], 10), 0, 0);
+      if (now <= checkin) return 0;
+      return Math.round(((now - checkin) / 3600000) * 10) / 10;
     }
 
     function toggleHoursSidebar() {
-      const sidebar = document.getElementById("hours-sidebar");
-      const exportSidebar = document.getElementById("export-sidebar");
-      if (exportSidebar && !exportSidebar.classList.contains("-translate-x-full")) exportSidebar.classList.add("-translate-x-full");
-      if (sidebar) sidebar.classList.toggle("-translate-x-full");
+      const sidebar = document.getElementById('hours-sidebar');
+      const exportSidebar = document.getElementById('export-sidebar');
+      if (exportSidebar && !exportSidebar.classList.contains('-translate-x-full')) {
+        exportSidebar.classList.add('-translate-x-full');
+      }
+      if (sidebar) sidebar.classList.toggle('-translate-x-full');
     }
+
     function toggleExportSidebar() {
-      const exportSidebar = document.getElementById("export-sidebar");
-      const hoursSidebar = document.getElementById("hours-sidebar");
-      if (hoursSidebar && !hoursSidebar.classList.contains("-translate-x-full")) hoursSidebar.classList.add("-translate-x-full");
-      if (exportSidebar) exportSidebar.classList.toggle("-translate-x-full");
+      const exportSidebar = document.getElementById('export-sidebar');
+      const hoursSidebar = document.getElementById('hours-sidebar');
+      if (hoursSidebar && !hoursSidebar.classList.contains('-translate-x-full')) {
+        hoursSidebar.classList.add('-translate-x-full');
+      }
+      if (exportSidebar) exportSidebar.classList.toggle('-translate-x-full');
     }
+
     function toggleAllQueryGroups(master) {
-      document.querySelectorAll(".query-group-item").forEach(el => el.checked = master.checked);
+      document.querySelectorAll('.query-group-item').forEach(el => el.checked = master.checked);
     }
+
     function checkGroupAllState() {
-      const master = document.getElementById("query-group-all");
-      const items = document.querySelectorAll(".query-group-item");
+      const master = document.getElementById('query-group-all');
+      const items = document.querySelectorAll('.query-group-item');
       master.checked = Array.from(items).every(el => el.checked);
     }
 
     function doAction(actionType) {
-      const l1 = document.getElementById("select-l1").value;
-      const l2 = document.getElementById("select-l2").value;
-      const l3 = document.getElementById("select-l3").value;
-      const name = document.getElementById("select-l4").value;
-      const note = document.getElementById("input-note").value;
+      const l1 = document.getElementById('select-l1').value;
+      const l2 = document.getElementById('select-l2').value;
+      const l3 = document.getElementById('select-l3').value;
+      const name = document.getElementById('select-l4').value;
+      const note = document.getElementById('input-note').value;
 
       if (!l1 || !l2 || !l3 || !name) {
-        showAlert("😭沒有選填完整，系統不認識你啦QAQ", "warning");
-        return;
-      }
-      if (actionType === "checkin" && !selectedGroup) {
-        showAlert("⚠️請先選擇工作組別再進行上班打卡唷！", "warning");
+        showAlert('😭沒有選填完整，系統不認識你啦QAQ', 'warning');
         return;
       }
 
-      const list = getActiveStore();
-      const idx = list.findIndex(x => x.l1 === l1 && x.l2 === l2 && x.l3 === l3 && x.name === name);
-      const now = new Date();
-      const timeString = now.toTimeString().slice(0, 5);
+      if (actionType === 'checkin' && !selectedGroup) {
+        showAlert('⚠️請先選擇工作組別再進行上班打卡唷！', 'warning');
+        return;
+      }
 
-      if (actionType === "checkin") {
+      const activeList = getActiveList();
+      const idx = activeList.findIndex(v => v.l1 === l1 && v.l2 === l2 && v.l3 === l3 && v.name === name);
+      const logs = getLogs();
+      const timeStr = formatTimeNow();
+
+      if (actionType === 'checkin') {
         if (idx !== -1) {
-          showAlert("❌你目前已經上班中，無法重複簽到唷！", "error");
+          showAlert('❌你目前已經上班中，無法重複簽到唷！', 'error');
           return;
         }
-        list.push({ l1, l2, l3, name, group: selectedGroup, checkinTime: timeString });
-        setActiveStore(list);
-        appendLogStore({ l1, l2, l3, name, type: "簽退", group: selectedGroup, note, hours: 1 });
-        showAlert("🎉【" + name + "】簽到成功！祝你值班愉快！", "success");
+        activeList.push({ l1, l2, l3, name, checkinTime: timeStr, group: selectedGroup });
+        saveActiveList(activeList);
+        logs.push({ l1, l2, l3, name, type: '簽到', group: selectedGroup, note, hours: 0, time: new Date().toISOString() });
+        saveLogs(logs);
+        showAlert('🎉【' + name + '】簽到成功！祝你值班愉快！', 'success');
+        resetForm();
+        clearBulkSelection();
+        refreshActiveVolunteers();
       } else {
         if (idx === -1) {
-          showAlert("❌你目前未打卡上班，無法簽退！", "error");
+          showAlert('❌你目前未打卡上班，無法簽退！', 'error');
           return;
         }
-        const target = list[idx];
-        list.splice(idx, 1);
-        setActiveStore(list);
-        appendLogStore({ l1, l2, l3, name, type: "簽退", group: target.group, note, hours: 1 });
-        showAlert("⛔【" + name + "】簽退成功！本次服務時數：【1】小時", "success");
+        const target = activeList[idx];
+        const hours = calculateHours(target.checkinTime);
+        activeList.splice(idx, 1);
+        saveActiveList(activeList);
+        logs.push({ l1, l2, l3, name, type: '簽退', group: target.group, note, hours, time: new Date().toISOString() });
+        saveLogs(logs);
+        showAlert('⛔【' + name + '】簽退成功！本次服務時數：【' + hours + '】小時', 'success');
+        resetForm();
+        clearBulkSelection();
+        refreshActiveVolunteers();
       }
-
-      resetForm();
-      clearBulkSelection();
-      refreshActiveVolunteers();
     }
 
     function doBulkCheckOut() {
       const selected = getSelectedBulkVolunteers();
-      const descEl = document.getElementById("bulk-confirm-desc");
+      const descEl = document.getElementById('bulk-confirm-desc');
       if (descEl) {
-        descEl.innerText = selected.length > 0
-          ? `將讓已勾選的【${selected.length}】位小義工打卡簽退。`
-          : "目前未勾選名單，將讓所有上班中的小義工全部打卡簽退。";
+        if (selected.length > 0) {
+          descEl.innerText = `將讓已勾選的【${selected.length}】位小義工打卡簽退。`;
+        } else {
+          descEl.innerText = '目前未勾選名單，將讓所有上班中的小義工全部打卡簽退。';
+        }
       }
-      const modal = document.getElementById("confirm-modal");
-      if (modal) modal.classList.remove("hidden");
+      const modal = document.getElementById('confirm-modal');
+      if (modal) modal.classList.remove('hidden');
     }
+
     function closeConfirmModal() {
-      const modal = document.getElementById("confirm-modal");
-      if (modal) modal.classList.add("hidden");
+      const modal = document.getElementById('confirm-modal');
+      if (modal) modal.classList.add('hidden');
     }
+
     function confirmBulkCheckOut() {
       const selected = getSelectedBulkVolunteers();
       closeConfirmModal();
-      let list = getActiveStore();
-      const messages = [];
 
-      if (selected.length > 0) {
-        const keySet = new Set(selected.map(s => `${s.l1}||${s.l2}||${s.l3}||${s.name}`));
-        list = list.filter(v => {
-          const key = `${v.l1}||${v.l2}||${v.l3}||${v.name}`;
-          if (keySet.has(key)) {
-            appendLogStore({ ...v, type: "簽退", note: "一鍵下班", hours: 1 });
-            messages.push("⛔【" + v.name + "】簽退成功！本次服務時數：【1】小時");
-            return false;
-          }
-          return true;
-        });
-      } else {
-        list.forEach(v => {
-          appendLogStore({ ...v, type: "簽退", note: "一鍵下班", hours: 1 });
-          messages.push("⛔【" + v.name + "】簽退成功！本次服務時數：【1】小時");
-        });
-        list = [];
+      const activeList = getActiveList();
+      if (activeList.length === 0) {
+        showAlert('目前沒有任何上班中的小義工。', 'warning');
+        return;
       }
 
-      setActiveStore(list);
-      if (!messages.length) {
-        showAlert("目前沒有任何上班中的小義工。", "warning");
+      const hasSelection = selected.length > 0;
+      const selectedSet = new Set(selected.map(s => [s.l1, s.l2, s.l3, s.name].join('||')));
+      const logs = getLogs();
+      const messages = [];
+      const remaining = [];
+
+      activeList.forEach(v => {
+        const key = [v.l1, v.l2, v.l3, v.name].join('||');
+        if (!hasSelection || selectedSet.has(key)) {
+          const hours = calculateHours(v.checkinTime);
+          logs.push({ l1: v.l1, l2: v.l2, l3: v.l3, name: v.name, type: '簽退', group: v.group, note: '一鍵下班', hours, time: new Date().toISOString() });
+          messages.push('⛔【' + v.name + '】簽退成功！本次服務時數：【' + hours + '】小時');
+        } else {
+          remaining.push(v);
+        }
+      });
+
+      saveActiveList(remaining);
+      saveLogs(logs);
+
+      if (messages.length > 0) {
+        showAlert(messages, 'success');
       } else {
-        showAlert(messages, "success");
+        showAlert('所選的小義工目前不在上班中。', 'warning');
       }
       clearBulkSelection();
       refreshActiveVolunteers();
     }
 
-    function openReportModal() { document.getElementById("report-modal").classList.remove("hidden"); }
-    function closeReportModal() { document.getElementById("report-modal").classList.add("hidden"); }
-    function openWarmupModal() { document.getElementById("warmup-modal").classList.remove("hidden"); }
-    function closeWarmupModal() { if (!isWarmingUp) document.getElementById("warmup-modal").classList.add("hidden"); }
+    function openReportModal() {
+      const modal = document.getElementById('report-modal');
+      if (modal) modal.classList.remove('hidden');
+    }
+    function closeReportModal() {
+      const modal = document.getElementById('report-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function openWarmupModal() {
+      const modal = document.getElementById('warmup-modal');
+      if (modal) modal.classList.remove('hidden');
+    }
+    function closeWarmupModal() {
+      const modal = document.getElementById('warmup-modal');
+      if (modal) modal.classList.add('hidden');
+    }
 
     async function startSystemWarmup() {
-      if (isWarmingUp) return;
-      isWarmingUp = true;
-      const btn = document.getElementById("btn-start-warmup");
-      const box = document.getElementById("warmup-status-box");
-      if (btn) btn.disabled = true;
-      if (box) box.innerHTML = "⏳正在重新同步中……";
-      await loadRosterFromCsv();
+      const statusBox = document.getElementById('warmup-status-box');
+      if (statusBox) statusBox.innerHTML = '⏳正在重新載入名單……';
+      await loadRosterData();
       refreshActiveVolunteers();
-      if (box) box.innerHTML = "✅已恢復正常！";
-      if (btn) btn.disabled = false;
-      isWarmingUp = false;
+      if (statusBox) statusBox.innerHTML = '✅已完成重新載入！';
     }
 
     function setNotePreset(text) {
-      const input = document.getElementById("input-note");
+      const input = document.getElementById('input-note');
       if (input) input.value = text;
     }
 
     function queryTotalHours() {
-      const l1 = document.getElementById("select-l1").value;
-      const l2 = document.getElementById("select-l2").value;
-      const l3 = document.getElementById("select-l3").value;
-      const name = document.getElementById("select-l4").value;
-      const resultBox = document.getElementById("query-result-box");
+      const l1 = document.getElementById('select-l1').value;
+      const l2 = document.getElementById('select-l2').value;
+      const l3 = document.getElementById('select-l3').value;
+      const name = document.getElementById('select-l4').value;
+      const resultBox = document.getElementById('query-result-box');
 
       resultBox.className = "mb-3 p-3 border-2 rounded-xl font-bold text-center text-sm transition-all ";
+
       if (!l1 || !l2 || !l3 || !name) {
-        resultBox.innerHTML = "請先在右側選擇您的身分喔！";
-        resultBox.classList.add("bg-amber-50", "text-amber-800", "border-amber-300", "border-dashed");
+        resultBox.innerHTML = '請先在右側選擇您的身分喔！';
+        resultBox.classList.add('bg-amber-50', 'text-amber-800', 'border-amber-300', 'border-dashed');
         return;
       }
 
-      const selectedGroups = Array.from(document.querySelectorAll(".query-group-item:checked")).map(cb => cb.value);
-      const total = getLogsStore()
-        .filter(r => r.l1 === l1 && r.l2 === l2 && r.l3 === l3 && r.name === name && selectedGroups.includes(r.group))
+      const selectedGroups = Array.from(document.querySelectorAll('.query-group-item:checked')).map(cb => cb.value);
+      const total = getLogs()
+        .filter(r => r.l1 === l1 && r.l2 === l2 && r.l3 === l3 && r.name === name && r.type === '簽退' && selectedGroups.includes(r.group))
         .reduce((sum, r) => sum + (parseFloat(r.hours) || 0), 0);
+      const rounded = Math.round(total * 10) / 10;
 
-      resultBox.innerHTML = `✨${escapeHtml(name)}累積時數：<span class="text-sm text-emerald-600 font-extrabold mx-0.5">${Math.round(total * 10) / 10}</span>小時`;
+      resultBox.innerHTML = `✨${escapeHtml(name)}累積時數：<span class="text-sm text-emerald-600 font-extrabold mx-0.5">${rounded}</span>小時`;
       resultBox.className = "mb-3 p-3 bg-emerald-50 text-emerald-800 border-2 border-emerald-300 rounded-xl font-bold text-center text-sm transition-all";
     }
 
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
     function showAlert(msg, type) {
-      const box = document.getElementById("alert-box");
+      const box = document.getElementById('alert-box');
       if (!box) return;
+
       if (Array.isArray(msg)) {
-        box.innerHTML = msg.map(item => `<div class="py-0.5">${escapeHtml(item)}</div>`).join("");
+        box.innerHTML = msg.map(item => `<div class="py-0.5">${escapeHtml(item)}</div>`).join('');
       } else {
-        box.innerHTML = escapeHtml(msg).replace(/\n/g, "<br>");
+        box.innerHTML = escapeHtml(msg).replace(/\n/g, '<br>');
       }
+
       box.className = "p-4 rounded-xl mb-4 text-center font-semibold text-lg border transition-all duration-300 ";
-      if (type === "success") box.classList.add("bg-emerald-50", "text-emerald-800", "border-emerald-200");
-      else if (type === "warning") box.classList.add("bg-amber-50", "text-amber-800", "border-amber-200");
-      else box.classList.add("bg-rose-50", "text-rose-800", "border-rose-200");
-      box.classList.remove("hidden");
+      if (type === 'success') {
+        box.classList.add('bg-emerald-50', 'text-emerald-800', 'border-emerald-200');
+      } else if (type === 'warning') {
+        box.classList.add('bg-amber-50', 'text-amber-800', 'border-amber-200');
+      } else {
+        box.classList.add('bg-rose-50', 'text-rose-800', 'border-rose-200');
+      }
+      box.classList.remove('hidden');
     }
 
     function startClock() {
       const tick = () => {
-        const el = document.getElementById("live-clock");
-        if (el) el.innerText = new Date().toLocaleString("zh-TW", { hour12: false });
+        const now = new Date();
+        const clockEl = document.getElementById('live-clock');
+        if (clockEl) clockEl.innerText = now.toLocaleString('zh-TW', { hour12: false });
       };
       tick();
       setInterval(tick, 1000);
@@ -1066,19 +1172,20 @@
 
     function selectGroup(groupName) {
       selectedGroup = groupName;
-      document.querySelectorAll(".group-btn").forEach(btn => {
+      const buttons = document.querySelectorAll('.group-btn');
+      buttons.forEach(btn => {
         const name = btn.innerText.trim();
         const baseClass = "group-btn border-2 border-[#1e293b] font-bold py-2 px-3 rounded-xl text-base transition-all duration-100 shadow-[2px_2px_0px_0px_#1e293b] hover:-translate-y-px hover:shadow-[2px_3px_0px_0px_#1e293b] active:translate-y-px active:shadow-[1px_1px_0px_0px_#1e293b] ";
+
         if (name === groupName) {
-          const colorMap = {
-            "流通櫃台組": "bg-cyan-400 hover:bg-cyan-500 text-slate-900",
-            "自主學習組": "bg-amber-300 hover:bg-amber-400 text-slate-900",
-            "書展組": "bg-emerald-500 hover:bg-emerald-600 text-white",
-            "國際交流組": "bg-blue-600 hover:bg-blue-700 text-white",
-            "校史室組": "bg-orange-500 hover:bg-orange-600 text-white",
-            "資媒網宣組": "bg-pink-500 hover:bg-pink-600 text-white"
-          };
-          btn.className = baseClass + (colorMap[name] || "");
+          let colorClass = "";
+          if (name === '流通櫃台組') colorClass = "bg-cyan-400 hover:bg-cyan-500 text-slate-900";
+          else if (name === '自主學習組') colorClass = "bg-amber-300 hover:bg-amber-400 text-slate-900";
+          else if (name === '書展組') colorClass = "bg-emerald-500 hover:bg-emerald-600 text-white";
+          else if (name === '國際交流組') colorClass = "bg-blue-600 hover:bg-blue-700 text-white";
+          else if (name === '校史室組') colorClass = "bg-orange-500 hover:bg-orange-600 text-white";
+          else if (name === '資媒網宣組') colorClass = "bg-pink-500 hover:bg-pink-600 text-white";
+          btn.className = baseClass + colorClass;
         } else {
           btn.className = baseClass + "bg-slate-100 hover:bg-slate-200 text-slate-700";
         }
@@ -1086,160 +1193,238 @@
     }
 
     function resetForm() {
-      ["select-l1", "select-l2", "select-l3", "select-l4"].forEach((id, i) => {
+      const s1 = document.getElementById('select-l1');
+      if (s1) s1.value = "";
+      ['select-l2', 'select-l3', 'select-l4'].forEach(id => {
         const el = document.getElementById(id);
-        if (!el) return;
-        el.value = "";
-        if (i > 0) {
+        if (el) {
           el.innerHTML = '<option value="">-- 請先選擇上一層 --</option>';
           el.disabled = true;
         }
       });
-      const noteInp = document.getElementById("input-note");
+      const noteInp = document.getElementById('input-note');
       if (noteInp) noteInp.value = "";
+
       selectedGroup = "";
-      document.querySelectorAll(".group-btn").forEach(btn => {
+      document.querySelectorAll('.group-btn').forEach(btn => {
         btn.className = "group-btn bg-slate-100 hover:bg-slate-200 text-slate-700 border-2 border-[#1e293b] font-bold py-2 px-3 rounded-xl text-base transition-all duration-100 shadow-[2px_2px_0px_0px_#1e293b] hover:-translate-y-px hover:shadow-[2px_3px_0px_0px_#1e293b] active:translate-y-px active:shadow-[1px_1px_0px_0px_#1e293b]";
       });
     }
 
     function getSelectedBulkVolunteers() {
-      return Array.from(document.querySelectorAll(".bulk-checkout-checkbox:checked")).map(cb => ({
-        l1: cb.dataset.l1 || "",
-        l2: cb.dataset.l2 || "",
-        l3: cb.dataset.l3 || "",
-        name: cb.dataset.name || ""
+      return Array.from(document.querySelectorAll('.bulk-checkout-checkbox:checked')).map(cb => ({
+        l1: cb.dataset.l1 || '',
+        l2: cb.dataset.l2 || '',
+        l3: cb.dataset.l3 || '',
+        name: cb.dataset.name || ''
       }));
     }
+
     function updateClearSelectionBtnState() {
-      const clearBtn = document.getElementById("btn-clear-selection");
+      const clearBtn = document.getElementById('btn-clear-selection');
       if (!clearBtn) return;
-      clearBtn.disabled = document.querySelectorAll(".bulk-checkout-checkbox:checked").length === 0;
+      const checkedCount = document.querySelectorAll('.bulk-checkout-checkbox:checked').length;
+      clearBtn.disabled = checkedCount === 0;
     }
+
     function clearBulkSelection() {
-      document.querySelectorAll(".bulk-checkout-checkbox").forEach(cb => cb.checked = false);
+      document.querySelectorAll('.bulk-checkout-checkbox').forEach(cb => cb.checked = false);
       updateClearSelectionBtnState();
     }
+
     function toggleVolunteerRowCheckbox(event, liEl) {
-      const cb = liEl.querySelector(".bulk-checkout-checkbox");
+      if (!liEl) return;
+      const cb = liEl.querySelector('.bulk-checkout-checkbox');
       if (!cb || cb.disabled) return;
-      if (event && event.target === cb) { updateClearSelectionBtnState(); return; }
+      if (event && event.target === cb) {
+        updateClearSelectionBtnState();
+        return;
+      }
       cb.checked = !cb.checked;
       updateClearSelectionBtnState();
     }
 
     function refreshActiveVolunteers() {
-      const icon = document.getElementById("refresh-icon");
-      if (icon) icon.classList.add("rotate-180");
-      setTimeout(() => { if (icon) icon.classList.remove("rotate-180"); }, 500);
+      const icon = document.getElementById('refresh-icon');
+      if (icon) {
+        icon.classList.add('rotate-180');
+        setTimeout(() => icon.classList.remove('rotate-180'), 500);
+      }
 
-      const list = getActiveStore();
-      const ul = document.getElementById("active-list");
-      const bulkBtn = document.getElementById("btn-bulk-checkout");
+      const list = getActiveList();
+      const ul = document.getElementById('active-list');
+      const bulkBtn = document.getElementById('btn-bulk-checkout');
       if (!ul) return;
 
-      if (!list.length) {
+      if (!list || list.length === 0) {
         ul.innerHTML = '<li class="py-4 text-slate-400 text-center text-sm">💤小義工下班中</li>';
         if (bulkBtn) bulkBtn.disabled = true;
         updateClearSelectionBtnState();
         return;
       }
-      if (bulkBtn) bulkBtn.disabled = false;
 
-      ul.innerHTML = list.map(v => `
-        <li onclick="toggleVolunteerRowCheckbox(event, this)" class="py-3 px-3 my-1 flex justify-between items-center gap-2 text-base rounded-xl transition-all w-full overflow-hidden cursor-pointer select-none bg-transparent border border-transparent">
-          <div class="font-medium text-slate-700 flex items-center gap-1.5 min-w-0">
-            <span class="truncate">${escapeHtml(v.name)}</span>
-            <span class="text-xs text-slate-400 shrink-0">(${escapeHtml(v.l3)})</span>
-          </div>
-          <div class="flex items-center gap-2.5 shrink-0">
-            <div class="text-xs bg-emerald-50 text-emerald-700 border border-emerald-100 px-2 py-1 rounded-md font-medium whitespace-nowrap">${escapeHtml(v.checkinTime)} 簽到</div>
-            <input type="checkbox" class="bulk-checkout-checkbox accent-rose-600 w-5 h-5 cursor-pointer shrink-0 rounded"
-              data-l1="${escapeHtml(v.l1)}" data-l2="${escapeHtml(v.l2)}" data-l3="${escapeHtml(v.l3)}" data-name="${escapeHtml(v.name)}"
-              onchange="updateClearSelectionBtnState()">
-          </div>
-        </li>
-      `).join("");
+      if (bulkBtn) bulkBtn.disabled = false;
+      ul.innerHTML = list.map(v => {
+        const safeL1 = escapeHtml(v.l1);
+        const safeL2 = escapeHtml(v.l2);
+        const safeL3 = escapeHtml(v.l3);
+        const safeName = escapeHtml(v.name);
+        const safeTime = escapeHtml(v.checkinTime || '已簽到');
+        return `
+          <li onclick="toggleVolunteerRowCheckbox(event, this)" class="py-3 px-3 my-1 flex justify-between items-center gap-2 text-base rounded-xl transition-all w-full overflow-hidden cursor-pointer select-none bg-transparent border border-transparent">
+            <div class="font-medium text-slate-700 flex items-center gap-1.5 min-w-0">
+              <span class="truncate">${safeName}</span>
+              <span class="text-xs text-slate-400 shrink-0">(${safeL3})</span>
+            </div>
+            <div class="flex items-center gap-2.5 shrink-0">
+              <div class="text-xs bg-emerald-50 text-emerald-700 border border-emerald-100 px-2 py-1 rounded-md font-medium whitespace-nowrap">${safeTime} 簽到</div>
+              <input type="checkbox"
+                class="bulk-checkout-checkbox accent-rose-600 w-5 h-5 cursor-pointer shrink-0 rounded"
+                data-l1="${safeL1}"
+                data-l2="${safeL2}"
+                data-l3="${safeL3}"
+                data-name="${safeName}"
+                onchange="updateClearSelectionBtnState()"
+                aria-label="勾選${safeName}一鍵下班">
+            </div>
+          </li>
+        `;
+      }).join('');
       updateClearSelectionBtnState();
     }
 
     function toggleExportGroupSelect() {
-      const sortSel = document.getElementById("export-sort");
-      const groupWrapper = document.getElementById("export-group-wrapper");
+      const sortSel = document.getElementById('export-sort');
+      const groupWrapper = document.getElementById('export-group-wrapper');
       if (!sortSel || !groupWrapper) return;
-      groupWrapper.classList.toggle("hidden", sortSel.value !== "group_desc");
+      if (sortSel.value === 'group_desc') groupWrapper.classList.remove('hidden');
+      else groupWrapper.classList.add('hidden');
     }
 
     function exportAllHours() {
-      const logs = getLogsStore();
-      const rows = [["分類", "所屬/大分類", "團體/小分類", "人物", "組別", "備註", "時數"]].concat(
-        logs.map(l => [l.l1, l.l2, l.l3, l.name, l.group, l.note || "", l.hours || 0])
-      );
-      const csv = "\uFEFF" + rows.map(r => r.map(c => `"${String(c ?? "").replace(/"/g, '""')}"`).join(",")).join("\r\n");
-      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const sortBy = document.getElementById('export-sort').value;
+      const sortGroup = document.getElementById('export-sort-group').value;
+      const statusBox = document.getElementById('export-status-box');
+
+      const logs = getLogs().filter(r => r.type === '簽退');
+      const summaryMap = {};
+
+      logs.forEach(r => {
+        const key = [r.l1, r.l2, r.l3, r.name].join('||');
+        if (!summaryMap[key]) {
+          const groups = {};
+          GROUP_ORDER.forEach(g => groups[g] = 0);
+          summaryMap[key] = { l1: r.l1, l2: r.l2, l3: r.l3, name: r.name, total: 0, groups };
+        }
+        const h = parseFloat(r.hours) || 0;
+        summaryMap[key].total += h;
+        if (Object.prototype.hasOwnProperty.call(summaryMap[key].groups, r.group)) {
+          summaryMap[key].groups[r.group] += h;
+        }
+      });
+
+      const list = Object.values(summaryMap);
+      if (sortBy === 'total_desc') {
+        list.sort((a, b) => b.total - a.total);
+      } else if (sortBy === 'group_desc') {
+        list.sort((a, b) => (b.groups[sortGroup] || 0) - (a.groups[sortGroup] || 0));
+      }
+
+      const headers = ['領域', '所屬/大分類', '團體/小分類', '人物', '總時數'].concat(GROUP_ORDER);
+      const round1 = n => Math.round(n * 10) / 10;
+      const rows = [headers].concat(list.map(v => {
+        return [v.l1, v.l2, v.l3, v.name, round1(v.total)].concat(GROUP_ORDER.map(g => round1(v.groups[g])));
+      }));
+
+      const formatCell = cell => {
+        const str = String(cell ?? '');
+        return (str.includes(',') || str.includes('"') || str.includes('\n'))
+          ? '"' + str.replace(/"/g, '""') + '"'
+          : str;
+      };
+      const csvString = '\uFEFF' + rows.map(r => r.map(formatCell).join(',')).join('\r\n');
+      const blob = new Blob([csvString], { type: 'text/csv;charset=utf-8;' });
+      const fileName = '中山女高圖書館小義工時數統計.csv';
+
+      const link = document.createElement('a');
       const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "時數統計_demo.csv";
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
+      link.href = url;
+      link.download = fileName;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
       URL.revokeObjectURL(url);
-      const statusBox = document.getElementById("export-status-box");
+
       if (statusBox) {
         statusBox.className = "mb-3 p-2.5 bg-emerald-50 border-2 border-emerald-300 rounded-xl font-bold text-emerald-800 text-center text-sm";
-        statusBox.innerHTML = "✅已開始下載：時數統計_demo.csv";
+        statusBox.innerHTML = '✅已開始下載：' + fileName;
       }
     }
 
     function toggleGroupSwitchPopover(event) {
-      if (event) { event.preventDefault(); event.stopPropagation(); }
-      const popover = document.getElementById("group-switch-popover");
-      const btn = document.getElementById("btn-switch-group");
+      if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+      const popover = document.getElementById('group-switch-popover');
+      const btn = document.getElementById('btn-switch-group');
       if (!popover || !btn || btn.disabled) return;
+
       if (getSelectedBulkVolunteers().length === 0) {
         closeGroupSwitchPopover();
-        showAlert("⚠️請先在上班中小義工名單中勾選要切換組別的人！", "warning");
+        showAlert('⚠️請先在上班中小義工名單中勾選要切換組別的人！', 'warning');
         return;
       }
-      popover.classList.toggle("hidden");
+      popover.classList.toggle('hidden');
     }
+
     function closeGroupSwitchPopover() {
-      const popover = document.getElementById("group-switch-popover");
-      if (popover && !popover.classList.contains("hidden")) popover.classList.add("hidden");
+      const popover = document.getElementById('group-switch-popover');
+      if (popover && !popover.classList.contains('hidden')) popover.classList.add('hidden');
     }
+
     function confirmSwitchGroup(targetGroup) {
       const selected = getSelectedBulkVolunteers();
       closeGroupSwitchPopover();
-      if (!selected.length) return;
-      const keySet = new Set(selected.map(s => `${s.l1}||${s.l2}||${s.l3}||${s.name}`));
+      if (selected.length === 0) {
+        showAlert('⚠️請先在上班中小義工名單中勾選要切換組別的人！', 'warning');
+        return;
+      }
+
+      const selectedSet = new Set(selected.map(s => [s.l1, s.l2, s.l3, s.name].join('||')));
+      const activeList = getActiveList();
+      const logs = getLogs();
+      const nowTime = formatTimeNow();
       const messages = [];
-      const updated = getActiveStore().map(v => {
-        const key = `${v.l1}||${v.l2}||${v.l3}||${v.name}`;
-        if (keySet.has(key)) {
-          messages.push(`🔄【${v.name}】已由「${v.group || "未填"}」切換至「${targetGroup}」`);
-          return { ...v, group: targetGroup };
-        }
-        return v;
+
+      const updated = activeList.map(v => {
+        const key = [v.l1, v.l2, v.l3, v.name].join('||');
+        if (!selectedSet.has(key)) return v;
+        const hours = calculateHours(v.checkinTime);
+        logs.push({ l1: v.l1, l2: v.l2, l3: v.l3, name: v.name, type: '簽退', group: v.group, note: '切換組別', hours, time: new Date().toISOString() });
+        logs.push({ l1: v.l1, l2: v.l2, l3: v.l3, name: v.name, type: '簽到', group: targetGroup, note: v.group ? '原' + v.group : '切換組別', hours: 0, time: new Date().toISOString() });
+        messages.push('🔄【' + v.name + '】已由「' + (v.group || '未填') + '」切換至「' + targetGroup + '」（前段時數：' + hours + '小時）');
+        return { ...v, group: targetGroup, checkinTime: nowTime };
       });
-      setActiveStore(updated);
-      showAlert(messages, "success");
+
+      saveActiveList(updated);
+      saveLogs(logs);
+      showAlert(messages, 'success');
       clearBulkSelection();
       refreshActiveVolunteers();
     }
 
-    function escapeHtml(s) {
-      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-    }
-
-    document.addEventListener("click", function(e) {
-      const popover = document.getElementById("group-switch-popover");
-      const btn = document.getElementById("btn-switch-group");
-      if (!popover || popover.classList.contains("hidden")) return;
-      if (!popover.contains(e.target) && (!btn || !btn.contains(e.target))) closeGroupSwitchPopover();
+    document.addEventListener('click', function(e) {
+      const popover = document.getElementById('group-switch-popover');
+      const btn = document.getElementById('btn-switch-group');
+      if (!popover || popover.classList.contains('hidden')) return;
+      if (!popover.contains(e.target) && (!btn || !btn.contains(e.target))) {
+        closeGroupSwitchPopover();
+      }
     });
-    document.addEventListener("keydown", function(e) {
-      if (e.key === "Escape") closeGroupSwitchPopover();
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeGroupSwitchPopover();
     });
   </script>
 </body>
