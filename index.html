@@ -1,12 +1,13 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>圖書館小義工打卡系統｜成發粉圈應援 Demo</title>
+  <title>中山女高圖書館小義工打卡系統</title>
   <script src="https://cdn.tailwindcss.com"></script>
+
   <style>
-    /* 1. 全域背景：溫柔淺莫蘭迪綠 */
+    /* 1. 全域背景：極具學院氣質的溫柔淺莫蘭迪綠 */
     body {
       background-color: #f2f5f3;
       background-image:
@@ -32,8 +33,11 @@
       position: relative;
     }
 
+    /* 3. 標題區 */
     h1 {
       color: #1e293b !important;
+      background: none !important;
+      -webkit-text-fill-color: initial !important;
       font-weight: 900 !important;
       text-shadow: 1px 1px 0px #ffffff, 2px 2px 0px rgba(0,0,0,0.05);
     }
@@ -42,7 +46,7 @@
       font-weight: 800 !important;
     }
 
-    /* 3. 輸入框與下拉選單 */
+    /* 4. 輸入框與下拉選單 */
     select, input[type="text"] {
       background-color: #fafafa !important;
       border: 2px solid #1e293b !important;
@@ -59,7 +63,7 @@
       transform: translateY(-1px);
     }
 
-    /* 4. 上班 / 下班按鈕 */
+    /* 5. 上班按鈕 */
     #btn-checkin {
       background: #34d399 !important;
       color: #000000 !important;
@@ -69,9 +73,17 @@
       transform: translateY(-2px);
       transition: all 0.1s ease !important;
     }
-    #btn-checkin:hover { background: #10b981 !important; transform: translateY(-3px); }
-    #btn-checkin:active { transform: translateY(2px) !important; }
+    #btn-checkin:hover {
+      background: #10b981 !important;
+      transform: translateY(-3px);
+      box-shadow: 0px 5px 0px 0px #065f46, 3px 8px 0px 0px #1e293b !important;
+    }
+    #btn-checkin:active {
+      transform: translateY(2px) !important;
+      box-shadow: 0px 0px 0px 0px #065f46, 1px 2px 0px 0px #1e293b !important;
+    }
 
+    /* 6. 下班按鈕 */
     #btn-checkout {
       background: #fb7185 !important;
       color: #000000 !important;
@@ -81,30 +93,102 @@
       transform: translateY(-2px);
       transition: all 0.1s ease !important;
     }
-    #btn-checkout:hover { background: #f43f5e !important; transform: translateY(-3px); }
-    #btn-checkout:active { transform: translateY(2px) !important; }
+    #btn-checkout:hover {
+      background: #f43f5e !important;
+      transform: translateY(-3px);
+      box-shadow: 0px 5px 0px 0px #9f1239, 3px 8px 0px 0px #1e293b !important;
+    }
+    #btn-checkout:active {
+      transform: translateY(2px) !important;
+      box-shadow: 0px 0px 0px 0px #9f1239, 1px 2px 0px 0px #1e293b !important;
+    }
 
-    /* 5. 側欄與右下角按鈕 */
-    #btn-query-hours, #btn-report-modal {
+    /* 6-1. 查詢累積時數與故障回報按鈕 */
+    #btn-query-hours {
       background: #dbeafe !important;
       color: #1e3a8a !important;
       border: 2px solid #1e293b !important;
       border-radius: 10px !important;
       box-shadow: 0px 2px 0px 0px #1e40af, 2px 4px 0px 0px #1e293b !important;
+      transform: translateY(-1px);
       transition: all 0.1s ease !important;
     }
-    #btn-query-hours:hover, #btn-report-modal:hover { background: #bfdbfe !important; transform: translateY(-1px); }
+    #btn-query-hours:hover {
+      background: #bfdbfe !important;
+      transform: translateY(-2px);
+      box-shadow: 0px 3px 0px 0px #1e40af, 2px 5px 0px 0px #1e293b !important;
+    }
+    #btn-query-hours:active {
+      transform: translateY(1px) !important;
+      box-shadow: 0px 0px 0px 0px #1e40af, 1px 1px 0px 0px #1e293b !important;
+    }
 
-    #btn-reset-demo {
+    /* 6-1b. 右下角修復打卡卡頓按鈕 */
+    #btn-warmup-modal {
       background: #fef3c7 !important;
       color: #78350f !important;
       border: 2px solid #1e293b !important;
       border-radius: 10px !important;
       box-shadow: 0px 2px 0px 0px #b45309, 2px 4px 0px 0px #1e293b !important;
+      transform: translateY(-1px);
       transition: all 0.1s ease !important;
     }
-    #btn-reset-demo:hover { background: #fde68a !important; transform: translateY(-1px); }
+    #btn-warmup-modal:hover {
+      background: #fde68a !important;
+      transform: translateY(-2px);
+      box-shadow: 0px 3px 0px 0px #b45309, 2px 5px 0px 0px #1e293b !important;
+    }
+    #btn-warmup-modal:active {
+      transform: translateY(1px) !important;
+      box-shadow: 0px 0px 0px 0px #b45309, 1px 1px 0px 0px #1e293b !important;
+    }
 
+    /* 6-1c. 彈窗共用按鈕基準 */
+    .modal-btn-base {
+      box-sizing: border-box !important;
+      border: 2px solid #1e293b !important;
+      border-radius: 12px !important;
+      padding: 0.5rem 1.25rem !important;
+      font-size: 1rem !important;
+      line-height: 1.5rem !important;
+      font-weight: 700 !important;
+      transform: translateY(-1px);
+      transition: all 0.1s ease !important;
+    }
+    .modal-btn-neutral {
+      background: #f1f5f9 !important;
+      color: #000000 !important;
+      box-shadow: 0px 3px 0px 0px #64748b, 2px 5px 0px 0px #1e293b !important;
+    }
+    .modal-btn-neutral:hover {
+      background: #e2e8f0 !important;
+      transform: translateY(-2px);
+      box-shadow: 0px 4px 0px 0px #64748b, 2px 6px 0px 0px #1e293b !important;
+    }
+    .modal-btn-neutral:active {
+      transform: translateY(1px) !important;
+      box-shadow: 0px 0px 0px 0px #64748b, 1px 2px 0px 0px #1e293b !important;
+    }
+    .modal-btn-orange {
+      background: #fb923c !important;
+      color: #000000 !important;
+      box-shadow: 0px 3px 0px 0px #c2410c, 2px 5px 0px 0px #1e293b !important;
+    }
+    .modal-btn-orange:hover {
+      background: #f97316 !important;
+      transform: translateY(-2px);
+      box-shadow: 0px 4px 0px 0px #c2410c, 2px 6px 0px 0px #1e293b !important;
+    }
+    .modal-btn-orange:active {
+      transform: translateY(1px) !important;
+      box-shadow: 0px 0px 0px 0px #c2410c, 1px 2px 0px 0px #1e293b !important;
+    }
+    .modal-btn-orange:disabled {
+      opacity: 0.5 !important;
+      pointer-events: none !important;
+    }
+
+    /* 6-2. 一鍵下班按鈕 */
     #btn-bulk-checkout {
       background: #facc15 !important;
       color: #000000 !important;
@@ -113,32 +197,42 @@
       padding: 0.625rem 1.25rem !important;
       font-weight: 800 !important;
       box-shadow: 0px 4px 0px 0px #ca8a04, 3px 6px 0px 0px #1e293b !important;
+      transform: translateY(-2px);
+      transition: all 0.1s ease !important;
     }
-    #btn-bulk-checkout:hover { background: #fde047 !important; }
+    #btn-bulk-checkout:hover {
+      background: #fde047 !important;
+      transform: translateY(-3px);
+      box-shadow: 0px 5px 0px 0px #ca8a04, 3px 7px 0px 0px #1e293b !important;
+    }
+    #btn-bulk-checkout:active {
+      transform: translateY(2px) !important;
+      box-shadow: 0px 0px 0px 0px #ca8a04, 1px 2px 0px 0px #1e293b !important;
+    }
 
+    /* 6-2b. 切換組別按鈕 */
     #btn-switch-group {
       background: #e0e7ff !important;
       color: #1e1b4b !important;
       border: 2px solid #1e293b !important;
       border-radius: 14px !important;
       box-shadow: 0px 4px 0px 0px #4338ca, 3px 6px 0px 0px #1e293b !important;
+      transform: translateY(-2px);
+      transition: all 0.1s ease !important;
     }
-    #btn-switch-group:hover { background: #c7d2fe !important; }
-
-    #btn-clear-selection, #btn-refresh-list {
-      background: #f1f5f9 !important;
-      color: #1e293b !important;
-      border: 2px solid #1e293b !important;
-      border-radius: 10px !important;
-      box-shadow: 0px 2px 0px 0px #64748b, 2px 3px 0px 0px #1e293b !important;
+    #btn-switch-group:disabled {
+      opacity: 0.4 !important;
+      pointer-events: none !important;
     }
-
-    #btn-export-hours {
-      background: #a7f3d0 !important;
-      color: #064e3b !important;
-      border: 2px solid #1e293b !important;
-      border-radius: 12px !important;
-      box-shadow: 0px 3px 0px 0px #059669, 2px 5px 0px 0px #1e293b !important;
+    #group-switch-popover { z-index: 60; }
+    #btn-switch-group:hover {
+      background: #c7d2fe !important;
+      transform: translateY(-3px);
+      box-shadow: 0px 5px 0px 0px #4338ca, 3px 7px 0px 0px #1e293b !important;
+    }
+    #btn-switch-group:active {
+      transform: translateY(2px) !important;
+      box-shadow: 0px 0px 0px 0px #4338ca, 1px 2px 0px 0px #1e293b !important;
     }
 
     .group-switch-option {
@@ -151,24 +245,158 @@
       font-weight: 700;
       color: #1e293b;
       background: #f8fafc;
+      transition: all 0.1s ease;
       cursor: pointer;
     }
     .group-switch-option:hover {
       background: #eef2ff;
       border-color: #1e293b;
+      transform: translateY(-1px);
+      box-shadow: 2px 2px 0px 0px #1e293b;
+    }
+    .group-switch-option:active {
+      transform: translateY(1px);
+      box-shadow: none;
     }
 
-    #active-list li { border-bottom: 2px dashed #cbd5e1 !important; }
-    #alert-box { border: 2px solid #1e293b !important; box-shadow: 4px 4px 0px #1e293b !important; }
-    .modal-backdrop { background-color: rgba(30, 41, 59, 0.4); backdrop-filter: blur(2px); }
+    /* 6-3. 看板清除選取與重新整理按鈕 */
+    #btn-clear-selection,
+    #btn-refresh-list {
+      background: #f1f5f9 !important;
+      color: #1e293b !important;
+      border: 2px solid #1e293b !important;
+      border-radius: 10px !important;
+      box-shadow: 0px 2px 0px 0px #64748b, 2px 3px 0px 0px #1e293b !important;
+      transform: translateY(-1px);
+      transition: all 0.1s ease !important;
+    }
+    #btn-clear-selection:hover,
+    #btn-refresh-list:hover {
+      background: #e2e8f0 !important;
+      transform: translateY(-2px);
+      box-shadow: 0px 3px 0px 0px #64748b, 2px 4px 0px 0px #1e293b !important;
+    }
+    #btn-clear-selection:active,
+    #btn-refresh-list:active {
+      transform: translateY(1px) !important;
+      box-shadow: 0px 0px 0px 0px #64748b, 1px 1px 0px 0px #1e293b !important;
+    }
+    #btn-clear-selection:disabled {
+      opacity: 0.4 !important;
+      pointer-events: none !important;
+    }
 
+    /* 7. 看板列表 */
+    #active-list li {
+      border-bottom: 2px dashed #cbd5e1 !important;
+      transition: all 0.2s ease;
+    }
+    #active-list li:hover {
+      background-color: #f1f5f9 !important;
+      transform: scale(1.01);
+    }
+    #active-list .font-medium {
+      color: #1e293b !important;
+      font-weight: 700 !important;
+    }
+    #active-list .text-xs.bg-emerald-50 {
+      background-color: #ecfdf5 !important;
+      color: #047857 !important;
+      border: 2px solid #1e293b !important;
+      border-radius: 6px !important;
+      box-shadow: 2px 2px 0px #1e293b !important;
+    }
+
+    /* 狀態提示框 */
+    #alert-box {
+      border: 2px solid #1e293b !important;
+      box-shadow: 4px 4px 0px #1e293b !important;
+    }
+
+    /* 滾動條樣式 */
     .custom-scrollbar::-webkit-scrollbar { width: 6px; }
-    .custom-scrollbar::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 999px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 999px;
+    }
 
+    /* 8. 自訂 UI 彈窗遮罩樣式 */
+    .modal-backdrop {
+      background-color: rgba(30, 41, 59, 0.4);
+      backdrop-filter: blur(2px);
+    }
+
+    #btn-confirm-bulk-checkout {
+      background: #fb7185 !important;
+      color: #000000 !important;
+      border: 2px solid #1e293b !important;
+      border-radius: 12px !important;
+      padding: 0.5rem 1.25rem !important;
+      font-weight: 700 !important;
+      box-shadow: 0px 3px 0px 0px #9f1239, 2px 5px 0px 0px #1e293b !important;
+      transform: translateY(-1px);
+      transition: all 0.1s ease !important;
+    }
+    #btn-confirm-bulk-checkout:hover {
+      background: #f43f5e !important;
+      transform: translateY(-2px);
+      box-shadow: 0px 4px 0px 0px #9f1239, 2px 6px 0px 0px #1e293b !important;
+    }
+    #btn-confirm-bulk-checkout:active {
+      transform: translateY(1px) !important;
+      box-shadow: 0px 0px 0px 0px #9f1239, 1px 2px 0px 0px #1e293b !important;
+    }
+
+    #btn-cancel-bulk-checkout {
+      background: #f1f5f9 !important;
+      color: #000000 !important;
+      border: 2px solid #1e293b !important;
+      border-radius: 12px !important;
+      padding: 0.5rem 1.25rem !important;
+      font-weight: 700 !important;
+      box-shadow: 0px 3px 0px 0px #64748b, 2px 5px 0px 0px #1e293b !important;
+      transform: translateY(-1px);
+      transition: all 0.1s ease !important;
+    }
+    #btn-cancel-bulk-checkout:hover {
+      background: #e2e8f0 !important;
+      transform: translateY(-2px);
+      box-shadow: 0px 4px 0px 0px #64748b, 2px 6px 0px 0px #1e293b !important;
+    }
+    #btn-cancel-bulk-checkout:active {
+      transform: translateY(1px) !important;
+      box-shadow: 0px 0px 0px 0px #64748b, 1px 2px 0px 0px #1e293b !important;
+    }
+
+    #btn-export-hours {
+      background: #a7f3d0 !important;
+      color: #064e3b !important;
+      border: 2px solid #1e293b !important;
+      border-radius: 12px !important;
+      box-shadow: 0px 3px 0px 0px #059669, 2px 5px 0px 0px #1e293b !important;
+      transform: translateY(-1px);
+      transition: all 0.1s ease !important;
+    }
+    #btn-export-hours:hover {
+      background: #6ee7b7 !important;
+      transform: translateY(-2px);
+      box-shadow: 0px 4px 0px 0px #059669, 2px 6px 0px 0px #1e293b !important;
+    }
+    #btn-export-hours:active {
+      transform: translateY(1px) !important;
+      box-shadow: 0px 0px 0px 0px #059669, 1px 2px 0px 0px #1e293b !important;
+    }
+    #btn-export-hours:disabled {
+      opacity: 0.5 !important;
+      pointer-events: none !important;
+    }
+
+    /* 9. 全站 Checkbox 學院風立體 Skin */
     input[type="checkbox"] {
       -webkit-appearance: none;
       appearance: none;
       background-color: #ffffff;
+      margin: 0;
       width: 1.15rem !important;
       height: 1.15rem !important;
       border: 2px solid #1e293b !important;
@@ -178,180 +406,248 @@
       place-content: center;
       cursor: pointer;
       flex-shrink: 0;
+      transition: all 0.1s ease !important;
     }
-    input[type="checkbox"]:checked::before {
+    input[type="checkbox"]:hover {
+      background-color: #f8fafc;
+      transform: translateY(-1px);
+      box-shadow: 1.5px 2.5px 0px 0px #1e293b !important;
+    }
+    input[type="checkbox"]:active {
+      transform: translateY(1px);
+      box-shadow: 0.5px 0.5px 0px 0px #1e293b !important;
+    }
+    input[type="checkbox"]::before {
       content: "";
       width: 0.7rem;
       height: 0.7rem;
+      transform: scale(0);
+      transition: transform 0.12s cubic-bezier(0.175, 0.885, 0.32, 1.275);
       background-color: #ffffff;
       -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") no-repeat center / contain;
       mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") no-repeat center / contain;
     }
-    #query-group-all:checked, .query-group-item:checked { background-color: #2563eb !important; }
-    .bulk-checkout-checkbox:checked { background-color: #e11d48 !important; }
+    input[type="checkbox"]:checked::before { transform: scale(1); }
+
+    #query-group-all:checked,
+    .query-group-item:checked {
+      background-color: #2563eb !important;
+      box-shadow: 0px 1.5px 0px 0px #1e40af, 1.5px 2px 0px 0px #1e293b !important;
+    }
+    .bulk-checkout-checkbox:checked {
+      background-color: #e11d48 !important;
+      box-shadow: 0px 1.5px 0px 0px #9f1239, 1.5px 2px 0px 0px #1e293b !important;
+    }
   </style>
 </head>
 <body class="bg-slate-50 custom-scrollbar">
 
-  <!-- 左側直向標籤 -->
-  <button type="button" onclick="toggleHoursSidebar()" class="fixed top-6 left-0 z-40 bg-blue-100 hover:bg-blue-200 text-blue-900 font-extrabold py-4 px-2.5 rounded-r-2xl border-2 border-[#1e293b] shadow-[4px_4px_0px_0px_#1e293b] flex flex-col items-center gap-2 tracking-widest">
+  <!-- 螢幕左上角常駐的「展開查詢側欄」直向按鈕 -->
+  <button type="button" onclick="toggleHoursSidebar()" class="fixed top-6 left-0 z-40 bg-blue-100 hover:bg-blue-200 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 text-blue-900 font-extrabold py-4 px-2.5 rounded-r-2xl border-2 border-[#1e293b] shadow-[4px_4px_0px_0px_#1e293b] hover:shadow-[4px_6px_0px_0px_#1e293b] active:shadow-[2px_2px_0px_0px_#1e293b] transition-all duration-150 flex flex-col items-center gap-2 tracking-widest">
     <span class="text-xl">📊</span>
-    <span style="writing-mode: vertical-rl;" class="text-base font-extrabold">應援時數</span>
+    <span style="writing-mode: vertical-rl;" class="text-base font-extrabold">時數查詢</span>
   </button>
 
-  <button type="button" onclick="toggleExportSidebar()" class="fixed top-44 left-0 z-40 bg-emerald-100 hover:bg-emerald-200 text-emerald-900 font-extrabold py-4 px-2.5 rounded-r-2xl border-2 border-[#1e293b] shadow-[4px_4px_0px_0px_#1e293b] flex flex-col items-center gap-2 tracking-widest">
+  <!-- 螢幕左上角常駐的「展開匯出側欄」直向按鈕 -->
+  <button type="button" onclick="toggleExportSidebar()" class="fixed top-44 left-0 z-40 bg-emerald-100 hover:bg-emerald-200 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 text-emerald-900 font-extrabold py-4 px-2.5 rounded-r-2xl border-2 border-[#1e293b] shadow-[4px_4px_0px_0px_#1e293b] hover:shadow-[4px_6px_0px_0px_#1e293b] active:shadow-[2px_2px_0px_0px_#1e293b] transition-all duration-150 flex flex-col items-center gap-2 tracking-widest">
     <span class="text-xl">📥</span>
-    <span style="writing-mode: vertical-rl;" class="text-base font-extrabold">匯出紀錄</span>
+    <span style="writing-mode: vertical-rl;" class="text-base font-extrabold">匯出時數</span>
   </button>
 
-  <!-- 時數查詢側欄 -->
-  <div id="hours-sidebar" class="fixed top-0 left-0 h-full w-80 bg-white border-r-2 border-[#1e293b] z-50 transform -translate-x-full transition-transform duration-300 p-5 overflow-y-auto custom-scrollbar shadow-[6px_0px_0px_0px_#1e293b]">
-    <div class="flex items-center justify-between mb-4 border-b-2 border-slate-100 pb-3">
-      <h2 class="text-base font-extrabold text-slate-800">📊 模擬應援時數查詢</h2>
-      <button type="button" onclick="toggleHoursSidebar()" class="bg-slate-100 border-2 border-[#1e293b] font-extrabold py-1 px-3 rounded-lg text-sm">✕ 關閉</button>
-    </div>
-    <p class="text-sm text-slate-500 mb-3">先在主畫面選好 4 層角色，即可篩選組別查詢本機模擬時數！</p>
-    <div class="mb-4 p-3 bg-slate-50 border-2 border-[#1e293b] rounded-xl">
-      <div class="text-sm font-bold text-slate-600 mb-2 flex items-center justify-between border-b pb-1.5">
-        <span>篩選組別：</span>
-        <label class="cursor-pointer text-blue-600 font-bold flex items-center gap-1.5">
-          <input type="checkbox" id="query-group-all" checked onchange="toggleAllQueryGroups(this)"> 全選
-        </label>
+  <!-- 左側可展開/收合的時數查詢側欄 (Drawer) -->
+  <div id="hours-sidebar" class="fixed top-0 left-0 h-full w-80 bg-white border-r-2 border-[#1e293b] z-50 transform -translate-x-full transition-transform duration-300 ease-in-out p-5 flex flex-col justify-between overflow-y-auto custom-scrollbar shadow-[6px_0px_0px_0px_#1e293b]">
+    <div>
+      <div class="flex items-center justify-between mb-4 border-b-2 border-slate-100 pb-3">
+        <h2 class="text-base font-extrabold text-slate-800 flex items-center gap-2">📊個人累積時數查詢</h2>
+        <button type="button" onclick="toggleHoursSidebar()" class="bg-slate-100 hover:bg-slate-200 hover:-translate-y-px active:translate-y-px text-black border-2 border-[#1e293b] font-extrabold py-1 px-3 rounded-lg text-sm transition-all duration-100 shadow-[2px_2px_0px_0px_#1e293b] hover:shadow-[2px_3px_0px_0px_#1e293b] active:shadow-[1px_1px_0px_0px_#1e293b]">
+          ✕ 關閉
+        </button>
       </div>
-      <div class="space-y-1 text-base text-slate-700 font-bold">
-        <label class="flex items-center gap-2.5 cursor-pointer py-1 px-2"><input type="checkbox" value="流通櫃台組" class="query-group-item" checked onchange="checkGroupAllState()"> 流通櫃台組</label>
-        <label class="flex items-center gap-2.5 cursor-pointer py-1 px-2"><input type="checkbox" value="自主學習組" class="query-group-item" checked onchange="checkGroupAllState()"> 自主學習組</label>
-        <label class="flex items-center gap-2.5 cursor-pointer py-1 px-2"><input type="checkbox" value="書展組" class="query-group-item" checked onchange="checkGroupAllState()"> 書展組</label>
-        <label class="flex items-center gap-2.5 cursor-pointer py-1 px-2"><input type="checkbox" value="國際交流組" class="query-group-item" checked onchange="checkGroupAllState()"> 國際交流組</label>
-        <label class="flex items-center gap-2.5 cursor-pointer py-1 px-2"><input type="checkbox" value="校史室組" class="query-group-item" checked onchange="checkGroupAllState()"> 校史室組</label>
-        <label class="flex items-center gap-2.5 cursor-pointer py-1 px-2"><input type="checkbox" value="資媒網宣組" class="query-group-item" checked onchange="checkGroupAllState()"> 資媒網宣組</label>
+
+      <p class="text-sm text-slate-500 mb-3 leading-relaxed">請先在右側主畫面選擇身分，即可在此自由篩選組別並查詢累積時數！</p>
+
+      <div class="mb-4 p-3 bg-slate-50 border-2 border-[#1e293b] rounded-xl" style="box-shadow: 3px 3px 0px 0px #1e293b;">
+        <div class="text-sm font-bold text-slate-600 mb-2 flex items-center justify-between border-b pb-1.5">
+          <span>篩選組別（預設全選）：</span>
+          <label class="cursor-pointer text-blue-600 font-bold hover:underline flex items-center gap-1.5 py-0.5 px-1.5 rounded-md hover:bg-blue-50 transition select-none">
+            <input type="checkbox" id="query-group-all" checked onchange="toggleAllQueryGroups(this)" class="accent-blue-600 w-4 h-4 cursor-pointer"> 全選
+          </label>
+        </div>
+        <div class="space-y-1 text-base text-slate-700 font-bold">
+          <label class="flex items-center gap-2.5 cursor-pointer py-1.5 px-2 rounded-lg hover:bg-slate-200/60 transition select-none"><input type="checkbox" value="流通櫃台組" class="query-group-item accent-blue-600 w-4 h-4 cursor-pointer" checked onchange="checkGroupAllState()"> 流通櫃台組</label>
+          <label class="flex items-center gap-2.5 cursor-pointer py-1.5 px-2 rounded-lg hover:bg-slate-200/60 transition select-none"><input type="checkbox" value="自主學習組" class="query-group-item accent-blue-600 w-4 h-4 cursor-pointer" checked onchange="checkGroupAllState()"> 自主學習組</label>
+          <label class="flex items-center gap-2.5 cursor-pointer py-1.5 px-2 rounded-lg hover:bg-slate-200/60 transition select-none"><input type="checkbox" value="書展組" class="query-group-item accent-blue-600 w-4 h-4 cursor-pointer" checked onchange="checkGroupAllState()"> 書展組</label>
+          <label class="flex items-center gap-2.5 cursor-pointer py-1.5 px-2 rounded-lg hover:bg-slate-200/60 transition select-none"><input type="checkbox" value="國際交流組" class="query-group-item accent-blue-600 w-4 h-4 cursor-pointer" checked onchange="checkGroupAllState()"> 國際交流組</label>
+          <label class="flex items-center gap-2.5 cursor-pointer py-1.5 px-2 rounded-lg hover:bg-slate-200/60 transition select-none"><input type="checkbox" value="校史室組" class="query-group-item accent-blue-600 w-4 h-4 cursor-pointer" checked onchange="checkGroupAllState()"> 校史室組</label>
+          <label class="flex items-center gap-2.5 cursor-pointer py-1.5 px-2 rounded-lg hover:bg-slate-200/60 transition select-none"><input type="checkbox" value="資媒網宣組" class="query-group-item accent-blue-600 w-4 h-4 cursor-pointer" checked onchange="checkGroupAllState()"> 資媒網宣組</label>
+        </div>
       </div>
+
+      <div id="query-result-box" class="mb-3 p-3 bg-slate-50 border-2 border-dashed border-slate-300 rounded-xl font-bold text-slate-700 text-center text-sm">
+        💡點擊下方按鈕即可查詢累積時數
+      </div>
+      <button onclick="queryTotalHours()" id="btn-query-hours" class="w-full bg-blue-100 hover:bg-blue-200 active:translate-y-0.5 text-blue-900 border-2 border-[#1e293b] font-bold py-2.5 px-4 rounded-xl text-base transition duration-100" style="box-shadow: 3px 3px 0px 0px #1e293b;">
+        🔍開始查詢累積時數
+      </button>
     </div>
-    <div id="query-result-box" class="mb-3 p-3 bg-slate-50 border-2 border-dashed border-slate-300 rounded-xl font-bold text-slate-700 text-center text-sm">
-      💡 點擊下方按鈕即可查詢模擬時數
-    </div>
-    <button type="button" onclick="queryTotalHours()" id="btn-query-hours" class="w-full font-bold py-2.5 px-4 rounded-xl text-base">
-      🔍 開始查詢模擬時數
-    </button>
   </div>
 
-  <!-- 匯出側欄 -->
-  <div id="export-sidebar" class="fixed top-0 left-0 h-full w-80 bg-white border-r-2 border-[#1e293b] z-50 transform -translate-x-full transition-transform duration-300 p-5 overflow-y-auto custom-scrollbar shadow-[6px_0px_0px_0px_#1e293b]">
-    <div class="flex items-center justify-between mb-3 border-b-2 border-slate-100 pb-3">
-      <h2 class="text-base font-extrabold text-slate-800">📥 匯出本機體驗紀錄</h2>
-      <button type="button" onclick="toggleExportSidebar()" class="bg-slate-100 border-2 border-[#1e293b] font-extrabold py-1 px-3 rounded-lg text-sm">✕ 關閉</button>
+  <!-- 左側可展開/收合的匯出時數側欄 (Drawer) -->
+  <div id="export-sidebar" class="fixed top-0 left-0 h-full w-80 bg-white border-r-2 border-[#1e293b] z-50 transform -translate-x-full transition-transform duration-300 ease-in-out p-5 flex flex-col justify-between overflow-y-auto custom-scrollbar shadow-[6px_0px_0px_0px_#1e293b]">
+    <div>
+      <div class="flex items-center justify-between mb-3 border-b-2 border-slate-100 pb-3">
+        <h2 class="text-base font-extrabold text-slate-800 flex items-center gap-2">📥匯出全體時數統計</h2>
+        <button type="button" onclick="toggleExportSidebar()" class="bg-slate-100 hover:bg-slate-200 hover:-translate-y-px active:translate-y-px text-black border-2 border-[#1e293b] font-extrabold py-1 px-3 rounded-lg text-sm transition-all duration-100 shadow-[2px_2px_0px_0px_#1e293b] hover:shadow-[2px_3px_0px_0px_#1e293b] active:shadow-[1px_1px_0px_0px_#1e293b]">
+          ✕ 關閉
+        </button>
+      </div>
+
+      <p class="text-sm text-slate-500 mb-3 leading-relaxed">選擇匯出檔案格式後點擊下方按鈕，系統將自動彙整本機體驗紀錄並下載檔案。</p>
+
+      <div class="mb-4 p-3 bg-slate-50 border-2 border-[#1e293b] rounded-xl space-y-3" style="box-shadow: 3px 3px 0px 0px #1e293b;">
+        <div>
+          <label for="export-format" class="block text-sm font-bold text-slate-700 mb-1.5">選擇匯出格式：</label>
+          <select id="export-format" class="w-full p-2.5 text-sm bg-slate-50 border-2 border-[#1e293b] rounded-xl font-bold text-slate-700">
+            <option value="csv">.csv（純文字表格）</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="export-sort" class="block text-sm font-bold text-slate-700 mb-1.5">排序方式：</label>
+          <select id="export-sort" onchange="toggleExportGroupSelect()" class="w-full p-2.5 text-sm bg-slate-50 border-2 border-[#1e293b] rounded-xl font-bold text-slate-700">
+            <option value="class">預設排序</option>
+            <option value="total_desc">總時數（高到低）</option>
+            <option value="group_desc">組別時數（高到低）</option>
+          </select>
+        </div>
+
+        <div id="export-group-wrapper" class="hidden">
+          <label for="export-sort-group" class="block text-sm font-bold text-slate-700 mb-1.5">選擇組別（高到低）：</label>
+          <select id="export-sort-group" class="w-full p-2.5 text-sm bg-slate-50 border-2 border-[#1e293b] rounded-xl font-bold text-slate-700">
+            <option value="流通櫃台組">流通櫃台組</option>
+            <option value="自主學習組">自主學習組</option>
+            <option value="書展組">書展組</option>
+            <option value="國際交流組">國際交流組</option>
+            <option value="校史室組">校史室組</option>
+            <option value="資媒網宣組">資媒網宣組</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="export-status-box" class="mb-3 p-3 bg-slate-50 border-2 border-dashed border-slate-300 rounded-xl font-bold text-slate-600 text-center text-sm">
+        📄可輸出全體名冊與各組累計時數
+      </div>
+      <button type="button" onclick="exportAllHours()" id="btn-export-hours" class="w-full py-2.5 px-4 text-base font-extrabold flex items-center justify-center gap-1.5">
+        📥匯出下載
+      </button>
     </div>
-    <p class="text-sm text-slate-500 mb-3">成發示意版僅匯出你手機本機的體驗紀錄（CSV），不會影響正式圖書館後台。</p>
-    <div id="export-status-box" class="mb-3 p-3 bg-slate-50 border-2 border-dashed border-slate-300 rounded-xl font-bold text-slate-600 text-center text-sm">
-      📄 可下載本機打卡紀錄 CSV
-    </div>
-    <button type="button" onclick="exportLocalCsv()" id="btn-export-hours" class="w-full py-2.5 px-4 text-base font-extrabold">
-      📥 下載本機 CSV
-    </button>
   </div>
 
-  <!-- 主畫面 -->
+  <!-- 主畫面容器 -->
   <div class="container mx-auto px-4 py-8 max-w-6xl">
     <header class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 mb-6 text-center">
-      <h1 class="text-3xl font-extrabold tracking-tight text-slate-800">✨ 圖書館小義工打卡系統｜粉圈應援體驗版 ✨</h1>
+      <h1 class="text-3xl font-extrabold tracking-tight text-slate-800">🏫中山女高圖書館小義工打卡系統🏫</h1>
       <p class="text-slate-400 mt-2 text-lg font-mono tracking-wider" id="live-clock">載入時間中……</p>
-      <p id="roster-source-badge" class="mt-2 inline-block text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-[#1e293b]">
-        名單載入中……
-      </p>
     </header>
 
+    <!-- 7 欄配比本體 -->
     <div class="grid grid-cols-1 md:grid-cols-7 gap-6">
-      <!-- 左側：4 層巢狀選單 -->
-      <div class="md:col-span-4 bg-white rounded-2xl border-2 border-[#1e293b] p-6" style="box-shadow: 6px 6px 0px 0px #1e293b;">
+      <!-- 左側：填寫打卡資料 -->
+      <div class="md:col-span-4 bg-white rounded-2xl border-2 border-[#1e293b] p-6 transition-all duration-200" style="box-shadow: 6px 6px 0px 0px #1e293b;">
         <div class="flex items-center justify-between mb-5">
-          <h2 class="text-xl font-bold text-slate-700">📝 選擇本命進行打卡體驗</h2>
-          <button type="button" onclick="resetForm()" class="bg-slate-100 hover:bg-slate-200 text-black border-2 border-[#1e293b] font-extrabold py-1 px-3 rounded-lg text-sm">
+          <h2 class="text-xl font-bold text-slate-700 flex items-center gap-2">📝填寫打卡資料</h2>
+          <button type="button" onclick="resetForm()" class="bg-slate-100 hover:bg-slate-200 hover:-translate-y-px active:translate-y-px text-black border-2 border-[#1e293b] font-extrabold py-1 px-3 rounded-lg text-sm transition-all duration-100 shadow-[2px_2px_0px_0px_#1e293b] hover:shadow-[2px_3px_0px_0px_#1e293b] active:shadow-[1px_1px_0px_0px_#1e293b]">
             清除
           </button>
         </div>
 
-        <div id="alert-box" class="p-4 rounded-xl mb-4 text-center font-semibold text-base border bg-slate-100 text-slate-600 border-slate-200">
-          選完 4 層角色與組別就能體驗打卡！打卡後別忘了去投成發人氣票 🔥
-        </div>
+        <div id="alert-box" class="p-4 rounded-xl mb-4 text-center font-semibold text-lg border bg-slate-100 text-slate-600 border-slate-200 transition-all duration-300">打卡、查詢時數、切換組別請先在下方選擇身分</div>
 
         <div class="space-y-4">
           <div>
-            <label class="block text-sm font-medium text-slate-500 mb-1.5">1. 選擇領域</label>
-            <select id="select-l1" class="w-full text-lg p-3 rounded-xl" disabled>
-              <option value="">-- 請選擇 K-pop / 二次元 --</option>
+            <label class="block text-sm font-medium text-slate-500 mb-1.5">1. 選擇分類</label>
+            <select id="select-l1" class="w-full text-lg p-3 bg-slate-50/50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 focus:outline-none transition text-slate-700 disabled:opacity-50" disabled>
+              <option value="">-- 請選擇分類 --</option>
             </select>
           </div>
 
           <div>
-            <label id="label-l2" class="block text-sm font-medium text-slate-500 mb-1.5">2. 選擇公司 / 大分類</label>
-            <select id="select-l2" class="w-full text-lg p-3 rounded-xl" disabled>
-              <option value="">-- 請先選擇領域 --</option>
+            <label class="block text-sm font-medium text-slate-500 mb-1.5">2. 選擇所屬／大分類</label>
+            <select id="select-l2" class="w-full text-lg p-3 bg-slate-50/50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 focus:outline-none transition text-slate-700 disabled:opacity-50" disabled>
+              <option value="">-- 請先選擇上一層 --</option>
             </select>
           </div>
 
           <div>
-            <label id="label-l3" class="block text-sm font-medium text-slate-500 mb-1.5">3. 選擇團體 / 小分類</label>
-            <select id="select-l3" class="w-full text-lg p-3 rounded-xl" disabled>
+            <label class="block text-sm font-medium text-slate-500 mb-1.5">3. 選擇團體／小分類</label>
+            <select id="select-l3" class="w-full text-lg p-3 bg-slate-50/50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 focus:outline-none transition text-slate-700 disabled:opacity-50" disabled>
               <option value="">-- 請先選擇上一層 --</option>
             </select>
           </div>
 
           <div>
             <label class="block text-sm font-medium text-slate-500 mb-1.5">4. 選擇人物</label>
-            <select id="select-l4" class="w-full text-lg p-3 rounded-xl" disabled>
-              <option value="">-- 請先選擇團體 / 小分類 --</option>
+            <select id="select-l4" class="w-full text-lg p-3 bg-slate-50/50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 focus:outline-none transition text-slate-700 disabled:opacity-50" disabled>
+              <option value="">-- 請先選擇上一層 --</option>
             </select>
           </div>
 
+          <!-- 選擇工作組別按鈕區塊 -->
           <div>
-            <label class="block text-sm font-medium text-slate-500 mb-1.5">5. 選擇應援工作組別</label>
+            <label class="block text-sm font-medium text-slate-500 mb-1.5">5. 選擇工作組別</label>
             <div class="space-y-2">
               <div class="flex gap-2 flex-wrap">
-                <button type="button" onclick="selectGroup('流通櫃台組')" class="group-btn bg-slate-100 text-slate-700 border-2 border-[#1e293b] font-bold py-2 px-3 rounded-xl text-base shadow-[2px_2px_0px_0px_#1e293b]">流通櫃台組</button>
+                <button type="button" onclick="selectGroup('流通櫃台組')" class="group-btn bg-slate-100 hover:bg-slate-200 text-slate-700 border-2 border-[#1e293b] font-bold py-2 px-3 rounded-xl text-base transition-all duration-100 shadow-[2px_2px_0px_0px_#1e293b] hover:-translate-y-px hover:shadow-[2px_3px_0px_0px_#1e293b] active:translate-y-px active:shadow-[1px_1px_0px_0px_#1e293b]">流通櫃台組</button>
               </div>
               <div class="flex gap-2 flex-wrap">
-                <button type="button" onclick="selectGroup('自主學習組')" class="group-btn bg-slate-100 text-slate-700 border-2 border-[#1e293b] font-bold py-2 px-3 rounded-xl text-base shadow-[2px_2px_0px_0px_#1e293b]">自主學習組</button>
-                <button type="button" onclick="selectGroup('書展組')" class="group-btn bg-slate-100 text-slate-700 border-2 border-[#1e293b] font-bold py-2 px-3 rounded-xl text-base shadow-[2px_2px_0px_0px_#1e293b]">書展組</button>
-                <button type="button" onclick="selectGroup('國際交流組')" class="group-btn bg-slate-100 text-slate-700 border-2 border-[#1e293b] font-bold py-2 px-3 rounded-xl text-base shadow-[2px_2px_0px_0px_#1e293b]">國際交流組</button>
-                <button type="button" onclick="selectGroup('校史室組')" class="group-btn bg-slate-100 text-slate-700 border-2 border-[#1e293b] font-bold py-2 px-3 rounded-xl text-base shadow-[2px_2px_0px_0px_#1e293b]">校史室組</button>
-                <button type="button" onclick="selectGroup('資媒網宣組')" class="group-btn bg-slate-100 text-slate-700 border-2 border-[#1e293b] font-bold py-2 px-3 rounded-xl text-base shadow-[2px_2px_0px_0px_#1e293b]">資媒網宣組</button>
+                <button type="button" onclick="selectGroup('自主學習組')" class="group-btn bg-slate-100 hover:bg-slate-200 text-slate-700 border-2 border-[#1e293b] font-bold py-2 px-3 rounded-xl text-base transition-all duration-100 shadow-[2px_2px_0px_0px_#1e293b] hover:-translate-y-px hover:shadow-[2px_3px_0px_0px_#1e293b] active:translate-y-px active:shadow-[1px_1px_0px_0px_#1e293b]">自主學習組</button>
+                <button type="button" onclick="selectGroup('書展組')" class="group-btn bg-slate-100 hover:bg-slate-200 text-slate-700 border-2 border-[#1e293b] font-bold py-2 px-3 rounded-xl text-base transition-all duration-100 shadow-[2px_2px_0px_0px_#1e293b] hover:-translate-y-px hover:shadow-[2px_3px_0px_0px_#1e293b] active:translate-y-px active:shadow-[1px_1px_0px_0px_#1e293b]">書展組</button>
+                <button type="button" onclick="selectGroup('國際交流組')" class="group-btn bg-slate-100 hover:bg-slate-200 text-slate-700 border-2 border-[#1e293b] font-bold py-2 px-3 rounded-xl text-base transition-all duration-100 shadow-[2px_2px_0px_0px_#1e293b] hover:-translate-y-px hover:shadow-[2px_3px_0px_0px_#1e293b] active:translate-y-px active:shadow-[1px_1px_0px_0px_#1e293b]">國際交流組</button>
+                <button type="button" onclick="selectGroup('校史室組')" class="group-btn bg-slate-100 hover:bg-slate-200 text-slate-700 border-2 border-[#1e293b] font-bold py-2 px-3 rounded-xl text-base transition-all duration-100 shadow-[2px_2px_0px_0px_#1e293b] hover:-translate-y-px hover:shadow-[2px_3px_0px_0px_#1e293b] active:translate-y-px active:shadow-[1px_1px_0px_0px_#1e293b]">校史室組</button>
+                <button type="button" onclick="selectGroup('資媒網宣組')" class="group-btn bg-slate-100 hover:bg-slate-200 text-slate-700 border-2 border-[#1e293b] font-bold py-2 px-3 rounded-xl text-base transition-all duration-100 shadow-[2px_2px_0px_0px_#1e293b] hover:-translate-y-px hover:shadow-[2px_3px_0px_0px_#1e293b] active:translate-y-px active:shadow-[1px_1px_0px_0px_#1e293b]">資媒網宣組</button>
               </div>
             </div>
           </div>
 
           <div>
-            <label class="block text-sm font-medium text-slate-500 mb-1.5">應援備註（選填）</label>
+            <label class="block text-sm font-medium text-slate-500 mb-1.5">備註（選填）</label>
             <div class="flex gap-2 mb-2 flex-wrap">
-              <button type="button" onclick="setNotePreset('代班應援')" class="bg-slate-100 text-black border border-slate-300 font-semibold py-1 px-3 rounded-lg text-xs">📅 代班應援</button>
-              <button type="button" onclick="setNotePreset('催票衝刺')" class="bg-slate-100 text-black border border-slate-300 font-semibold py-1 px-3 rounded-lg text-xs">📣 催票衝刺</button>
-              <button type="button" onclick="setNotePreset('書展巡邏')" class="bg-slate-100 text-black border border-slate-300 font-semibold py-1 px-3 rounded-lg text-xs">📚 書展巡邏</button>
+              <button type="button" onclick="setNotePreset('調班')" class="bg-slate-100 text-black hover:bg-slate-200 border border-slate-300 font-semibold py-1 px-3 rounded-lg text-xs transition active:scale-95">📅調班</button>
+              <button type="button" onclick="setNotePreset('開會')" class="bg-slate-100 text-black hover:bg-slate-200 border border-slate-300 font-semibold py-1 px-3 rounded-lg text-xs transition active:scale-95">💼開會</button>
+              <button type="button" onclick="setNotePreset('書展')" class="bg-slate-100 text-black hover:bg-slate-200 border border-slate-300 font-semibold py-1 px-3 rounded-lg text-xs transition active:scale-95">📚書展</button>
             </div>
-            <input type="text" id="input-note" placeholder="應援備註（選填）" class="w-full text-lg p-3 rounded-xl">
+            <input type="text" id="input-note" placeholder="備註（選填）" class="w-full text-lg p-3 bg-slate-50/50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 focus:outline-none transition text-slate-700 placeholder-slate-400">
           </div>
         </div>
 
         <div class="grid grid-cols-2 gap-4 mt-6">
-          <button id="btn-checkin" onclick="doAction('checkin')" class="font-bold py-4 px-6 rounded-xl text-xl">✅ 上班</button>
-          <button id="btn-checkout" onclick="doAction('checkout')" class="font-bold py-4 px-6 rounded-xl text-xl">⛔ 下班</button>
+          <button id="btn-checkin" onclick="doAction('checkin')" class="bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-black font-bold py-4 px-6 rounded-xl text-xl shadow-sm transition duration-150 disabled:opacity-40 disabled:pointer-events-none">✅上班</button>
+          <button id="btn-checkout" onclick="doAction('checkout')" class="bg-rose-600 hover:bg-rose-700 active:scale-95 text-black font-bold py-4 px-6 rounded-xl text-xl shadow-sm transition duration-150 disabled:opacity-40 disabled:pointer-events-none">⛔下班</button>
         </div>
       </div>
 
-      <!-- 右側：目前上班中名單 -->
-      <div class="md:col-span-3 bg-white rounded-2xl border-2 border-[#1e293b] p-6 flex flex-col h-full overflow-hidden" style="box-shadow: 6px 6px 0px 0px #1e293b;">
+      <!-- 右側：目前上班中的小義工 -->
+      <div class="md:col-span-3 bg-white rounded-2xl border-2 border-[#1e293b] p-6 flex flex-col h-full transition-all duration-200 overflow-hidden" style="box-shadow: 6px 6px 0px 0px #1e293b;">
         <div class="flex items-center justify-between gap-2 mb-3">
-          <h3 class="text-xl font-bold text-slate-700 truncate">📌 上班中應援名單</h3>
+          <h3 class="text-xl font-bold text-slate-700 flex items-center gap-2 truncate">📌目前上班中的小義工</h3>
           <div class="flex items-center gap-2 shrink-0">
-            <button type="button" onclick="clearBulkSelection()" id="btn-clear-selection" class="px-3 h-9 text-sm font-extrabold" disabled>清除選取</button>
-            <button type="button" onclick="refreshActiveList()" title="重新整理" id="btn-refresh-list" class="w-9 h-9 flex items-center justify-center">↻</button>
+            <button type="button" onclick="clearBulkSelection()" id="btn-clear-selection" class="px-3 h-9 rounded-[10px] text-sm font-extrabold flex items-center justify-center whitespace-nowrap" disabled>清除選取</button>
+            <button type="button" onclick="refreshActiveVolunteers()" title="重新整理名單" id="btn-refresh-list" class="w-9 h-9 rounded-[10px] flex items-center justify-center">
+              <svg id="refresh-icon" class="w-4 h-4 transition-transform duration-500 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+              </svg>
+            </button>
           </div>
         </div>
 
-        <div class="overflow-y-auto flex-1 h-0 min-h-[290px] pr-1 custom-scrollbar">
-          <ul id="active-list" class="divide-y divide-slate-100 w-full"></ul>
+        <div class="overflow-y-auto overflow-x-hidden flex-1 h-0 min-h-[290px] pr-1 custom-scrollbar" id="active-list-container">
+          <ul id="active-list" class="divide-y divide-slate-100 w-full">
+            <li class="py-4 text-slate-400 text-center text-sm">💤小義工下班中</li>
+          </ul>
         </div>
 
         <div class="pt-4 mt-2 border-t border-slate-100 relative">
-          <div id="group-switch-popover" class="hidden absolute bottom-full left-0 mb-2.5 z-50 w-52 bg-white border-2 border-[#1e293b] rounded-2xl p-2 shadow-[4px_4px_0px_0px_#1e293b]">
+          <div id="group-switch-popover" class="hidden absolute bottom-full left-0 mb-2.5 z-50 w-52 bg-white border-2 border-[#1e293b] rounded-2xl p-2 transition-all duration-150" style="box-shadow: 4px 4px 0px 0px #1e293b;">
             <div class="text-xs font-extrabold text-slate-500 px-2 py-1 border-b border-slate-100 mb-1">選擇新組別</div>
             <div class="grid grid-cols-1 gap-1">
               <button type="button" onclick="confirmSwitchGroup('流通櫃台組')" class="group-switch-option">流通櫃台組</button>
@@ -364,75 +660,105 @@
           </div>
 
           <div class="flex items-stretch gap-2.5">
-            <button id="btn-switch-group" type="button" onclick="toggleGroupSwitchPopover(event)" class="w-1/3 font-extrabold py-3.5 px-2.5 rounded-xl text-base">🔄 切換組別</button>
-            <button id="btn-bulk-checkout" type="button" onclick="doBulkCheckOut()" class="w-2/3 font-extrabold py-3.5 px-4 rounded-xl text-base">🧹 一鍵下班</button>
+            <button id="btn-switch-group" type="button" onclick="toggleGroupSwitchPopover(event)" class="w-1/3 font-extrabold py-3.5 px-2.5 rounded-xl text-base flex items-center justify-center gap-1 whitespace-nowrap disabled:opacity-40 disabled:pointer-events-none">🔄切換組別</button>
+            <button id="btn-bulk-checkout" onclick="doBulkCheckOut()" class="w-2/3 bg-rose-100 hover:bg-rose-200 active:translate-y-0.5 text-black border-2 border-[#1e293b] font-extrabold py-3.5 px-4 rounded-xl text-base transition duration-100 disabled:opacity-40 disabled:pointer-events-none flex items-center justify-center gap-2" style="box-shadow: 3px 3px 0px 0px #1e293b;">🧹一鍵下班</button>
           </div>
         </div>
       </div>
     </div>
 
     <footer class="mt-8 text-center text-slate-400 text-sm font-mono tracking-wider">
-      115-1 自主學習成發體驗版｜純前端本機模擬（不影響正式圖書館後台）
+      Made by 128屆圖書館小義工資媒網宣 × GitHub Pages Demo
     </footer>
   </div>
 
   <!-- 右下角按鈕 -->
-  <button type="button" id="btn-reset-demo" onclick="resetDemoState()" class="fixed bottom-6 right-44 z-40 font-extrabold py-2.5 px-4 flex items-center gap-2">
-    ♻️ 重設體驗
+  <button type="button" id="btn-warmup-modal" onclick="openWarmupModal()" class="fixed bottom-6 right-44 z-40 font-extrabold py-2.5 px-4 flex items-center gap-2">
+    <span class="text-lg">⚡</span>修復打卡卡頓
   </button>
-  <button type="button" id="btn-report-modal" onclick="openReportModal()" class="fixed bottom-6 right-6 z-40 font-extrabold py-2.5 px-4 flex items-center gap-2">
-    🗳️ 投票與說明
+  <button type="button" id="btn-query-hours" onclick="openReportModal()" class="fixed bottom-6 right-6 z-40 bg-blue-100 hover:bg-blue-200 active:translate-y-0.5 text-blue-900 font-extrabold py-2.5 px-4 rounded-xl border-2 border-[#1e293b] flex items-center gap-2 transition duration-100" style="box-shadow: 0px 2px 0px 0px #1e40af, 2px 4px 0px 0px #1e293b;">
+    <span class="text-lg">🛠️</span>故障回報
   </button>
 
-  <!-- 投票與說明彈窗 -->
-  <div id="report-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 modal-backdrop">
-    <div class="bg-white rounded-2xl border-2 border-[#1e293b] p-6 max-w-sm w-full shadow-[6px_6px_0px_0px_#1e293b]">
+  <!-- 一鍵下班彈窗 -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 modal-backdrop">
+    <div class="bg-white rounded-2xl border-2 border-[#1e293b] p-6 max-w-sm w-full transition-all duration-200" style="box-shadow: 6px 6px 0px 0px #1e293b;">
       <div class="text-center">
-        <div class="text-4xl mb-2">🗳️</div>
-        <h3 class="text-xl font-extrabold text-slate-800 mb-2">成發體驗說明</h3>
-        <p class="text-slate-600 text-sm mb-4">
-          這是自主學習成發的互動示意版，所有打卡與時數都只存在你的手機瀏覽器中，不會互卡。
-        </p>
-        <div class="bg-slate-50 border-2 border-[#1e293b] rounded-xl p-4 text-left text-sm space-y-2 mb-5">
-          <div>📌 <strong>名單來源：</strong>Google 試算表 CSV（支援即時維護）</div>
-          <div>🔥 <strong>催票提醒：</strong>成發結束後別忘了去投人氣票！</div>
+        <div class="text-4xl mb-3">⚠️</div>
+        <h3 class="text-xl font-extrabold text-slate-800 mb-2">確定要一鍵下班嗎？</h3>
+        <p id="bulk-confirm-desc" class="text-slate-600 text-sm font-medium mb-6">將讓目前所有上班中的小義工全部打卡簽退。</p>
+      </div>
+      <div class="flex gap-3">
+        <button id="btn-cancel-bulk-checkout" onclick="closeConfirmModal()" class="flex-1">取消</button>
+        <button id="btn-confirm-bulk-checkout" onclick="confirmBulkCheckOut()" class="flex-1">確定下班</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 故障回報彈窗 -->
+  <div id="report-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 modal-backdrop">
+    <div class="bg-white rounded-2xl border-2 border-[#1e293b] p-6 max-w-sm w-full transition-all duration-200" style="box-shadow: 6px 6px 0px 0px #1e293b;">
+      <div class="text-center">
+        <div class="text-4xl mb-2">🛠️</div>
+        <h3 class="text-xl font-extrabold text-slate-800 mb-2">系統故障回報</h3>
+        <p class="text-slate-600 text-sm font-medium mb-4">成發示意版採用本機模擬，若名單載入異常請聯絡：</p>
+        <div class="bg-slate-50 border-2 border-[#1e293b] rounded-xl p-4 text-left font-semibold text-slate-700 text-sm space-y-2 mb-6" style="box-shadow: 2px 2px 0px 0px #1e293b;">
+          <div>📱<strong>IG：</strong><a href="https://instagram.com/pass.ion_0906" target="_blank" class="text-blue-600 underline font-bold">@pass.ion_0906</a></div>
+          <div>✉️<strong>Email：</strong>kellamissue0000@gmail.com</div>
         </div>
       </div>
-      <button type="button" onclick="closeReportModal()" class="w-full bg-slate-100 border-2 border-[#1e293b] font-extrabold py-2.5 rounded-xl">關閉</button>
+      <button type="button" id="btn-cancel-bulk-checkout" onclick="closeReportModal()" class="w-full">關閉</button>
+    </div>
+  </div>
+
+  <!-- 修復打卡卡頓彈窗 -->
+  <div id="warmup-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 modal-backdrop">
+    <div class="bg-white rounded-2xl border-2 border-[#1e293b] p-6 max-w-sm w-full transition-all duration-200" style="box-shadow: 6px 6px 0px 0px #1e293b;">
+      <div class="text-center">
+        <div class="text-4xl mb-2">⚡</div>
+        <h3 class="text-xl font-extrabold text-slate-800 mb-2">修復打卡卡頓</h3>
+        <p class="text-slate-600 text-sm font-medium mb-4 leading-relaxed">
+          若畫面或名單有殘留，可依序完成以下步驟：
+        </p>
+        <div class="bg-slate-50 border-2 border-[#1e293b] rounded-xl p-3.5 text-left text-slate-700 text-sm space-y-2.5 mb-4" style="box-shadow: 2px 2px 0px 0px #1e293b;">
+          <div>
+            <div class="font-extrabold text-slate-800">Step.1 重整網頁</div>
+            <div class="font-medium text-slate-600 mt-0.5">按 F5 或重新整理瀏覽器。</div>
+          </div>
+          <div class="border-t border-slate-200 pt-2">
+            <div class="font-extrabold text-slate-800">Step.2 重新同步名單</div>
+            <div class="font-medium text-slate-600 mt-0.5">點下方按鈕重新抓取 CSV 名單並刷新狀態。</div>
+          </div>
+        </div>
+        <div id="warmup-status-box" class="bg-amber-50/80 border-2 border-dashed border-amber-400 rounded-xl p-2.5 text-center font-bold text-amber-950 text-sm mb-5">
+          💡點擊下方按鈕即可重新同步
+        </div>
+      </div>
+      <div class="space-y-2.5">
+        <button type="button" id="btn-start-warmup" onclick="startSystemWarmup()" class="w-full modal-btn-base modal-btn-orange">修復卡頓</button>
+        <button type="button" id="btn-close-warmup-modal" onclick="closeWarmupModal()" class="w-full modal-btn-base modal-btn-neutral">關閉</button>
+      </div>
     </div>
   </div>
 
   <script>
-    // 1. 填入你從 Google 試算表「發佈到網路」取得的 CSV 連結（4 欄：分類, 所屬/大分類, 團體/小分類, 人物）
+    // 填入 Google 試算表「發佈到網路」的 CSV 連結（4 欄：分類, 所屬/大分類, 團體/小分類, 人物）
     const ROSTER_CSV_URL = "";
 
-    // 2. 內建備援名單（CSV 未填或抓取失敗時使用）
-    const FALLBACK_ROWS = [
-      ["K-pop", "HYBE", "LE SSERAFIM", "采源"],
-      ["K-pop", "HYBE", "LE SSERAFIM", "允真"],
-      ["K-pop", "SM", "aespa", "Karina"],
-      ["K-pop", "SM", "aespa", "Winter"],
-      ["K-pop", "JYP", "TWICE", "娜璉"],
-      ["二次元", "世界計畫", "Leo/need", "星乃一歌"],
-      ["二次元", "世界計畫", "25時", "宵崎奏"],
-      ["二次元", "Vtuber", "hololive", "星街彗星"],
-      ["二次元", "米哈遊", "原神", "芙寧娜"]
-    ];
-
-    const STORAGE_ACTIVE_KEY = "demo_lib_active_v1";
-    const STORAGE_LOG_KEY    = "demo_lib_logs_v1";
+    const STORAGE_ACTIVE_KEY = "demo_roster_active_v1";
+    const STORAGE_LOGS_KEY   = "demo_roster_logs_v1";
 
     let rosterTree = {};
     let selectedGroup = "";
+    let isWarmingUp = false;
 
-    window.onload = async function () {
+    window.onload = async function() {
       startClock();
-      seedInitialActiveIfEmpty();
-      refreshActiveList();
-      await loadRoster();
+      refreshActiveVolunteers();
+      await loadRosterFromCsv();
     };
 
-    function parseCsvText(text) {
+    function parseCsv(text) {
       const rows = [];
       let row = [], cur = "", inQuotes = false;
       for (let i = 0; i < text.length; i++) {
@@ -458,347 +784,462 @@
       return rows;
     }
 
-    function buildRosterTree(rows) {
-      const tree = {};
-      rows.forEach((r, idx) => {
-        if (!Array.isArray(r) || r.length < 4) return;
-        const l1 = String(r[0] || "").trim();
-        const l2 = String(r[1] || "").trim();
-        const l3 = String(r[2] || "").trim();
-        const l4 = String(r[3] || "").trim();
-        if (!l1 || !l2 || !l3 || !l4) return;
-        if (idx === 0 && (l1 === "分類" || l1.toLowerCase() === "category")) return;
+    async function loadRosterFromCsv() {
+      rosterTree = {};
+      if (!ROSTER_CSV_URL) {
+        initDropdowns();
+        return;
+      }
+      try {
+        const res = await fetch(ROSTER_CSV_URL, { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const rows = parseCsv(await res.text());
+        rows.forEach((r, idx) => {
+          if (!Array.isArray(r) || r.length < 4) return;
+          const l1 = String(r[0] || "").trim();
+          const l2 = String(r[1] || "").trim();
+          const l3 = String(r[2] || "").trim();
+          const l4 = String(r[3] || "").trim();
+          if (!l1 || !l2 || !l3 || !l4) return;
+          if (idx === 0 && (l1 === "分類" || l1.toLowerCase() === "category")) return;
 
-        if (!tree[l1]) tree[l1] = {};
-        if (!tree[l1][l2]) tree[l1][l2] = {};
-        if (!tree[l1][l2][l3]) tree[l1][l2][l3] = [];
-        if (!tree[l1][l2][l3].includes(l4)) tree[l1][l2][l3].push(l4);
-      });
-      return tree;
+          if (!rosterTree[l1]) rosterTree[l1] = {};
+          if (!rosterTree[l1][l2]) rosterTree[l1][l2] = {};
+          if (!rosterTree[l1][l2][l3]) rosterTree[l1][l2][l3] = [];
+          if (rosterTree[l1][l2][l3].indexOf(l4) === -1) rosterTree[l1][l2][l3].push(l4);
+        });
+      } catch (err) {
+        showAlert("❌無法載入名冊：" + err.message, "error");
+      }
+      initDropdowns();
     }
 
-    async function loadRoster() {
-      const badge = document.getElementById("roster-source-badge");
-      let rows = FALLBACK_ROWS;
-      let usedCsv = false;
-
-      if (ROSTER_CSV_URL) {
-        try {
-          const res = await fetch(ROSTER_CSV_URL, { cache: "no-store" });
-          if (res.ok) {
-            const csv = await res.text();
-            const parsed = parseCsvText(csv);
-            const built = buildRosterTree(parsed);
-            if (Object.keys(built).length > 0) {
-              rosterTree = built;
-              usedCsv = true;
-            }
-          }
-        } catch (_) {}
-      }
-
-      if (!usedCsv) rosterTree = buildRosterTree(rows);
-      if (badge) {
-        badge.textContent = usedCsv ? "✅ 已同步 Google 試算表名單" : "⚡ 內建範例名單（可填入 CSV 連結同步）";
-      }
-      initFourLevelDropdowns();
-    }
-
-    function initFourLevelDropdowns() {
+    function initDropdowns() {
       const s1 = document.getElementById("select-l1");
       const s2 = document.getElementById("select-l2");
       const s3 = document.getElementById("select-l3");
       const s4 = document.getElementById("select-l4");
-      const lbl2 = document.getElementById("label-l2");
-      const lbl3 = document.getElementById("label-l3");
+      if (!s1) return;
 
-      s1.innerHTML = '<option value="">-- 請選擇 K-pop / 二次元 --</option>';
-      Object.keys(rosterTree).forEach(k => s1.add(new Option(k, k)));
+      s1.innerHTML = '<option value="">-- 請選擇分類 --</option>';
+      s2.innerHTML = '<option value="">-- 請先選擇上一層 --</option>';
+      s3.innerHTML = '<option value="">-- 請先選擇上一層 --</option>';
+      s4.innerHTML = '<option value="">-- 請先選擇上一層 --</option>';
+      s1.disabled = true; s2.disabled = true; s3.disabled = true; s4.disabled = true;
+
+      Object.keys(rosterTree).forEach(k => s1.options.add(new Option(k, k)));
       s1.disabled = false;
 
-      const resetFrom = (level) => {
-        if (level <= 2) { s2.innerHTML = '<option value="">-- 請先選擇領域 --</option>'; s2.disabled = true; }
-        if (level <= 3) { s3.innerHTML = '<option value="">-- 請先選擇上一層 --</option>'; s3.disabled = true; }
-        if (level <= 4) { s4.innerHTML = '<option value="">-- 請先選擇上一層 --</option>'; s4.disabled = true; }
-      };
-
-      s1.onchange = () => {
-        resetFrom(2);
-        const v1 = s1.value;
-        if (!v1) return;
-        lbl2.textContent = v1 === "K-pop" ? "2. 選擇公司" : "2. 選擇大分類";
-        lbl3.textContent = v1 === "K-pop" ? "3. 選擇團體" : "3. 選擇小分類";
-        Object.keys(rosterTree[v1] || {}).forEach(k => s2.add(new Option(k, k)));
+      s1.onchange = function() {
+        s2.innerHTML = '<option value="">-- 請先選擇上一層 --</option>';
+        s3.innerHTML = '<option value="">-- 請先選擇上一層 --</option>';
+        s4.innerHTML = '<option value="">-- 請先選擇上一層 --</option>';
+        s2.disabled = true; s3.disabled = true; s4.disabled = true;
+        if (!this.value || !rosterTree[this.value]) return;
+        Object.keys(rosterTree[this.value]).forEach(k => s2.options.add(new Option(k, k)));
         s2.disabled = false;
       };
 
-      s2.onchange = () => {
-        resetFrom(3);
-        const v1 = s1.value, v2 = s2.value;
-        if (!v1 || !v2) return;
-        Object.keys(rosterTree[v1][v2] || {}).forEach(k => s3.add(new Option(k, k)));
+      s2.onchange = function() {
+        s3.innerHTML = '<option value="">-- 請先選擇上一層 --</option>';
+        s4.innerHTML = '<option value="">-- 請先選擇上一層 --</option>';
+        s3.disabled = true; s4.disabled = true;
+        if (!s1.value || !this.value || !rosterTree[s1.value][this.value]) return;
+        Object.keys(rosterTree[s1.value][this.value]).forEach(k => s3.options.add(new Option(k, k)));
         s3.disabled = false;
       };
 
-      s3.onchange = () => {
-        resetFrom(4);
-        const v1 = s1.value, v2 = s2.value, v3 = s3.value;
-        if (!v1 || !v2 || !v3) return;
-        (rosterTree[v1][v2][v3] || []).forEach(n => s4.add(new Option(n, n)));
+      s3.onchange = function() {
+        s4.innerHTML = '<option value="">-- 請先選擇上一層 --</option>';
+        s4.disabled = true;
+        if (!s1.value || !s2.value || !this.value || !rosterTree[s1.value][s2.value][this.value]) return;
+        rosterTree[s1.value][s2.value][this.value].forEach(n => s4.options.add(new Option(n, n)));
         s4.disabled = false;
       };
     }
 
-    function seedInitialActiveIfEmpty() {
-      if (localStorage.getItem(STORAGE_ACTIVE_KEY)) return;
-      const nowTime = new Date().toTimeString().slice(0, 5);
-      const seed = [
-        { l1: "K-pop", l2: "HYBE", l3: "LE SSERAFIM", name: "采源", group: "流通櫃台組", time: nowTime },
-        { l1: "二次元", l2: "米哈遊", l3: "原神", name: "芙寧娜", group: "資媒網宣組", time: nowTime }
-      ];
-      localStorage.setItem(STORAGE_ACTIVE_KEY, JSON.stringify(seed));
-    }
-
-    function getActiveList() {
+    function getActiveStore() {
       try { return JSON.parse(localStorage.getItem(STORAGE_ACTIVE_KEY) || "[]"); }
       catch (_) { return []; }
     }
-    function saveActiveList(list) { localStorage.setItem(STORAGE_ACTIVE_KEY, JSON.stringify(list)); }
-
-    function getLogs() {
-      try { return JSON.parse(localStorage.getItem(STORAGE_LOG_KEY) || "[]"); }
+    function setActiveStore(list) {
+      localStorage.setItem(STORAGE_ACTIVE_KEY, JSON.stringify(list));
+    }
+    function getLogsStore() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_LOGS_KEY) || "[]"); }
       catch (_) { return []; }
     }
-    function appendLog(entry) {
-      const logs = getLogs();
+    function appendLogStore(entry) {
+      const logs = getLogsStore();
       logs.push(entry);
-      localStorage.setItem(STORAGE_LOG_KEY, JSON.stringify(logs));
+      localStorage.setItem(STORAGE_LOGS_KEY, JSON.stringify(logs));
     }
 
-    function doAction(type) {
+    function toggleHoursSidebar() {
+      const sidebar = document.getElementById("hours-sidebar");
+      const exportSidebar = document.getElementById("export-sidebar");
+      if (exportSidebar && !exportSidebar.classList.contains("-translate-x-full")) exportSidebar.classList.add("-translate-x-full");
+      if (sidebar) sidebar.classList.toggle("-translate-x-full");
+    }
+    function toggleExportSidebar() {
+      const exportSidebar = document.getElementById("export-sidebar");
+      const hoursSidebar = document.getElementById("hours-sidebar");
+      if (hoursSidebar && !hoursSidebar.classList.contains("-translate-x-full")) hoursSidebar.classList.add("-translate-x-full");
+      if (exportSidebar) exportSidebar.classList.toggle("-translate-x-full");
+    }
+    function toggleAllQueryGroups(master) {
+      document.querySelectorAll(".query-group-item").forEach(el => el.checked = master.checked);
+    }
+    function checkGroupAllState() {
+      const master = document.getElementById("query-group-all");
+      const items = document.querySelectorAll(".query-group-item");
+      master.checked = Array.from(items).every(el => el.checked);
+    }
+
+    function doAction(actionType) {
       const l1 = document.getElementById("select-l1").value;
       const l2 = document.getElementById("select-l2").value;
       const l3 = document.getElementById("select-l3").value;
       const name = document.getElementById("select-l4").value;
-      const note = document.getElementById("input-note").value.trim();
+      const note = document.getElementById("input-note").value;
 
       if (!l1 || !l2 || !l3 || !name) {
-        showAlert("😭 4 層選單還沒選完喔！", "warning");
+        showAlert("😭沒有選填完整，系統不認識你啦QAQ", "warning");
         return;
       }
-      if (type === "checkin" && !selectedGroup) {
-        showAlert("⚠️ 請先選一個應援工作組別再上班！", "warning");
+      if (actionType === "checkin" && !selectedGroup) {
+        showAlert("⚠️請先選擇工作組別再進行上班打卡唷！", "warning");
         return;
       }
 
-      const list = getActiveList();
-      const idx = list.findIndex(x => x.name === name && x.l3 === l3);
-      const nowTime = new Date().toTimeString().slice(0, 5);
+      const list = getActiveStore();
+      const idx = list.findIndex(x => x.l1 === l1 && x.l2 === l2 && x.l3 === l3 && x.name === name);
+      const now = new Date();
+      const timeString = now.toTimeString().slice(0, 5);
 
-      if (type === "checkin") {
+      if (actionType === "checkin") {
         if (idx !== -1) {
-          showAlert(`❌ ${name} 已經在上班中囉！`, "error");
+          showAlert("❌你目前已經上班中，無法重複簽到唷！", "error");
           return;
         }
-        list.push({ l1, l2, l3, name, group: selectedGroup, time: nowTime });
-        saveActiveList(list);
-        appendLog({ time: new Date().toLocaleString("zh-TW"), l1, l2, l3, name, type: "簽到", group: selectedGroup, note, hours: 0 });
-        showAlert(`🎉 【${name}】簽到成功！幫你的本命在成發人氣票加一票吧 🔥`, "success");
+        list.push({ l1, l2, l3, name, group: selectedGroup, checkinTime: timeString });
+        setActiveStore(list);
+        appendLogStore({ l1, l2, l3, name, type: "簽退", group: selectedGroup, note, hours: 1 });
+        showAlert("🎉【" + name + "】簽到成功！祝你值班愉快！", "success");
       } else {
         if (idx === -1) {
-          showAlert(`❌ ${name} 目前不在上班名單中。`, "error");
+          showAlert("❌你目前未打卡上班，無法簽退！", "error");
           return;
         }
         const target = list[idx];
         list.splice(idx, 1);
-        saveActiveList(list);
-        const mockHours = 1.5;
-        appendLog({ time: new Date().toLocaleString("zh-TW"), l1, l2, l3, name, type: "簽退", group: target.group, note, hours: mockHours });
-        showAlert(`⛔ 【${name}】簽退成功！本次模擬應援時數：${mockHours} 小時`, "success");
+        setActiveStore(list);
+        appendLogStore({ l1, l2, l3, name, type: "簽退", group: target.group, note, hours: 1 });
+        showAlert("⛔【" + name + "】簽退成功！本次服務時數：【1】小時", "success");
       }
 
-      refreshActiveList();
       resetForm();
-    }
-
-    function refreshActiveList() {
-      const ul = document.getElementById("active-list");
-      const list = getActiveList();
-      if (!list.length) {
-        ul.innerHTML = '<li class="py-4 text-slate-400 text-center text-sm">💤 目前沒有應援中的角色</li>';
-        document.getElementById("btn-bulk-checkout").disabled = true;
-        document.getElementById("btn-switch-group").disabled = true;
-        return;
-      }
-      document.getElementById("btn-bulk-checkout").disabled = false;
-      document.getElementById("btn-switch-group").disabled = false;
-
-      ul.innerHTML = list.map(v => `
-        <li onclick="toggleRowCheckbox(event, this)" class="py-3 px-3 my-1 flex justify-between items-center gap-2 rounded-xl cursor-pointer select-none">
-          <div class="min-w-0">
-            <div class="font-bold text-slate-800 truncate">${escapeHtml(v.name)} <span class="text-xs text-slate-400">(${escapeHtml(v.l3)})</span></div>
-            <div class="text-xs text-indigo-700 font-semibold">${escapeHtml(v.group)}</div>
-          </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <span class="text-xs bg-emerald-50 text-emerald-700 border border-[#1e293b] px-2 py-1 rounded-md font-bold">${escapeHtml(v.time)}</span>
-            <input type="checkbox" class="bulk-checkout-checkbox" data-name="${escapeHtml(v.name)}" data-l3="${escapeHtml(v.l3)}" onchange="updateClearBtn()">
-          </div>
-        </li>
-      `).join("");
-      updateClearBtn();
-    }
-
-    function toggleRowCheckbox(e, li) {
-      const cb = li.querySelector(".bulk-checkout-checkbox");
-      if (!cb) return;
-      if (e.target !== cb) cb.checked = !cb.checked;
-      updateClearBtn();
-    }
-    function updateClearBtn() {
-      const checked = document.querySelectorAll(".bulk-checkout-checkbox:checked").length;
-      document.getElementById("btn-clear-selection").disabled = checked === 0;
-    }
-    function clearBulkSelection() {
-      document.querySelectorAll(".bulk-checkout-checkbox").forEach(cb => cb.checked = false);
-      updateClearBtn();
-    }
-    function getSelectedRows() {
-      return Array.from(document.querySelectorAll(".bulk-checkout-checkbox:checked")).map(cb => ({
-        name: cb.dataset.name,
-        l3: cb.dataset.l3
-      }));
+      clearBulkSelection();
+      refreshActiveVolunteers();
     }
 
     function doBulkCheckOut() {
-      const selected = getSelectedRows();
-      let list = getActiveList();
-      if (selected.length > 0) {
-        const keys = new Set(selected.map(s => `${s.name}||${s.l3}`));
-        list = list.filter(v => !keys.has(`${v.name}||${v.l3}`));
-        showAlert(`🧹 已為 ${selected.length} 位本命一鍵下班！`, "success");
-      } else {
-        list = [];
-        showAlert("🧹 已為全體本命一鍵下班！", "success");
+      const selected = getSelectedBulkVolunteers();
+      const descEl = document.getElementById("bulk-confirm-desc");
+      if (descEl) {
+        descEl.innerText = selected.length > 0
+          ? `將讓已勾選的【${selected.length}】位小義工打卡簽退。`
+          : "目前未勾選名單，將讓所有上班中的小義工全部打卡簽退。";
       }
-      saveActiveList(list);
-      refreshActiveList();
+      const modal = document.getElementById("confirm-modal");
+      if (modal) modal.classList.remove("hidden");
+    }
+    function closeConfirmModal() {
+      const modal = document.getElementById("confirm-modal");
+      if (modal) modal.classList.add("hidden");
+    }
+    function confirmBulkCheckOut() {
+      const selected = getSelectedBulkVolunteers();
+      closeConfirmModal();
+      let list = getActiveStore();
+      const messages = [];
+
+      if (selected.length > 0) {
+        const keySet = new Set(selected.map(s => `${s.l1}||${s.l2}||${s.l3}||${s.name}`));
+        list = list.filter(v => {
+          const key = `${v.l1}||${v.l2}||${v.l3}||${v.name}`;
+          if (keySet.has(key)) {
+            appendLogStore({ ...v, type: "簽退", note: "一鍵下班", hours: 1 });
+            messages.push("⛔【" + v.name + "】簽退成功！本次服務時數：【1】小時");
+            return false;
+          }
+          return true;
+        });
+      } else {
+        list.forEach(v => {
+          appendLogStore({ ...v, type: "簽退", note: "一鍵下班", hours: 1 });
+          messages.push("⛔【" + v.name + "】簽退成功！本次服務時數：【1】小時");
+        });
+        list = [];
+      }
+
+      setActiveStore(list);
+      if (!messages.length) {
+        showAlert("目前沒有任何上班中的小義工。", "warning");
+      } else {
+        showAlert(messages, "success");
+      }
+      clearBulkSelection();
+      refreshActiveVolunteers();
     }
 
-    function toggleGroupSwitchPopover(e) {
-      e.stopPropagation();
-      if (!getSelectedRows().length) {
-        showAlert("⚠️ 請先勾選名單中的角色再切換組別！", "warning");
-        return;
-      }
-      document.getElementById("group-switch-popover").classList.toggle("hidden");
+    function openReportModal() { document.getElementById("report-modal").classList.remove("hidden"); }
+    function closeReportModal() { document.getElementById("report-modal").classList.add("hidden"); }
+    function openWarmupModal() { document.getElementById("warmup-modal").classList.remove("hidden"); }
+    function closeWarmupModal() { if (!isWarmingUp) document.getElementById("warmup-modal").classList.add("hidden"); }
+
+    async function startSystemWarmup() {
+      if (isWarmingUp) return;
+      isWarmingUp = true;
+      const btn = document.getElementById("btn-start-warmup");
+      const box = document.getElementById("warmup-status-box");
+      if (btn) btn.disabled = true;
+      if (box) box.innerHTML = "⏳正在重新同步中……";
+      await loadRosterFromCsv();
+      refreshActiveVolunteers();
+      if (box) box.innerHTML = "✅已恢復正常！";
+      if (btn) btn.disabled = false;
+      isWarmingUp = false;
     }
-    function confirmSwitchGroup(targetGroup) {
-      const selected = getSelectedRows();
-      document.getElementById("group-switch-popover").classList.add("hidden");
-      const keys = new Set(selected.map(s => `${s.name}||${s.l3}`));
-      const list = getActiveList().map(v => keys.has(`${v.name}||${v.l3}`) ? { ...v, group: targetGroup } : v);
-      saveActiveList(list);
-      showAlert(`🔄 已切換至「${targetGroup}」！`, "success");
-      refreshActiveList();
+
+    function setNotePreset(text) {
+      const input = document.getElementById("input-note");
+      if (input) input.value = text;
     }
 
     function queryTotalHours() {
+      const l1 = document.getElementById("select-l1").value;
+      const l2 = document.getElementById("select-l2").value;
+      const l3 = document.getElementById("select-l3").value;
       const name = document.getElementById("select-l4").value;
-      const box = document.getElementById("query-result-box");
-      if (!name) {
-        box.innerHTML = "⚠️ 請先在主畫面選第 4 層人物！";
+      const resultBox = document.getElementById("query-result-box");
+
+      resultBox.className = "mb-3 p-3 border-2 rounded-xl font-bold text-center text-sm transition-all ";
+      if (!l1 || !l2 || !l3 || !name) {
+        resultBox.innerHTML = "請先在右側選擇您的身分喔！";
+        resultBox.classList.add("bg-amber-50", "text-amber-800", "border-amber-300", "border-dashed");
         return;
       }
-      const groups = Array.from(document.querySelectorAll(".query-group-item:checked")).map(cb => cb.value);
-      const total = getLogs()
-        .filter(l => l.name === name && l.type === "簽退" && groups.includes(l.group))
-        .reduce((acc, cur) => acc + (Number(cur.hours) || 0), 0);
-      box.innerHTML = `✨ ${escapeHtml(name)} 模擬應援時數：<span class="text-emerald-700 font-extrabold">${total.toFixed(1)}</span> 小時`;
+
+      const selectedGroups = Array.from(document.querySelectorAll(".query-group-item:checked")).map(cb => cb.value);
+      const total = getLogsStore()
+        .filter(r => r.l1 === l1 && r.l2 === l2 && r.l3 === l3 && r.name === name && selectedGroups.includes(r.group))
+        .reduce((sum, r) => sum + (parseFloat(r.hours) || 0), 0);
+
+      resultBox.innerHTML = `✨${escapeHtml(name)}累積時數：<span class="text-sm text-emerald-600 font-extrabold mx-0.5">${Math.round(total * 10) / 10}</span>小時`;
+      resultBox.className = "mb-3 p-3 bg-emerald-50 text-emerald-800 border-2 border-emerald-300 rounded-xl font-bold text-center text-sm transition-all";
     }
 
-    function exportLocalCsv() {
-      const logs = getLogs();
-      const header = ["時間", "領域", "公司/大分類", "團體/小分類", "人物", "動作", "組別", "備註", "時數"];
-      const rows = [header].concat(logs.map(l => [l.time, l.l1, l.l2, l.l3, l.name, l.type, l.group, l.note || "", l.hours || 0]));
+    function showAlert(msg, type) {
+      const box = document.getElementById("alert-box");
+      if (!box) return;
+      if (Array.isArray(msg)) {
+        box.innerHTML = msg.map(item => `<div class="py-0.5">${escapeHtml(item)}</div>`).join("");
+      } else {
+        box.innerHTML = escapeHtml(msg).replace(/\n/g, "<br>");
+      }
+      box.className = "p-4 rounded-xl mb-4 text-center font-semibold text-lg border transition-all duration-300 ";
+      if (type === "success") box.classList.add("bg-emerald-50", "text-emerald-800", "border-emerald-200");
+      else if (type === "warning") box.classList.add("bg-amber-50", "text-amber-800", "border-amber-200");
+      else box.classList.add("bg-rose-50", "text-rose-800", "border-rose-200");
+      box.classList.remove("hidden");
+    }
+
+    function startClock() {
+      const tick = () => {
+        const el = document.getElementById("live-clock");
+        if (el) el.innerText = new Date().toLocaleString("zh-TW", { hour12: false });
+      };
+      tick();
+      setInterval(tick, 1000);
+    }
+
+    function selectGroup(groupName) {
+      selectedGroup = groupName;
+      document.querySelectorAll(".group-btn").forEach(btn => {
+        const name = btn.innerText.trim();
+        const baseClass = "group-btn border-2 border-[#1e293b] font-bold py-2 px-3 rounded-xl text-base transition-all duration-100 shadow-[2px_2px_0px_0px_#1e293b] hover:-translate-y-px hover:shadow-[2px_3px_0px_0px_#1e293b] active:translate-y-px active:shadow-[1px_1px_0px_0px_#1e293b] ";
+        if (name === groupName) {
+          const colorMap = {
+            "流通櫃台組": "bg-cyan-400 hover:bg-cyan-500 text-slate-900",
+            "自主學習組": "bg-amber-300 hover:bg-amber-400 text-slate-900",
+            "書展組": "bg-emerald-500 hover:bg-emerald-600 text-white",
+            "國際交流組": "bg-blue-600 hover:bg-blue-700 text-white",
+            "校史室組": "bg-orange-500 hover:bg-orange-600 text-white",
+            "資媒網宣組": "bg-pink-500 hover:bg-pink-600 text-white"
+          };
+          btn.className = baseClass + (colorMap[name] || "");
+        } else {
+          btn.className = baseClass + "bg-slate-100 hover:bg-slate-200 text-slate-700";
+        }
+      });
+    }
+
+    function resetForm() {
+      ["select-l1", "select-l2", "select-l3", "select-l4"].forEach((id, i) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.value = "";
+        if (i > 0) {
+          el.innerHTML = '<option value="">-- 請先選擇上一層 --</option>';
+          el.disabled = true;
+        }
+      });
+      const noteInp = document.getElementById("input-note");
+      if (noteInp) noteInp.value = "";
+      selectedGroup = "";
+      document.querySelectorAll(".group-btn").forEach(btn => {
+        btn.className = "group-btn bg-slate-100 hover:bg-slate-200 text-slate-700 border-2 border-[#1e293b] font-bold py-2 px-3 rounded-xl text-base transition-all duration-100 shadow-[2px_2px_0px_0px_#1e293b] hover:-translate-y-px hover:shadow-[2px_3px_0px_0px_#1e293b] active:translate-y-px active:shadow-[1px_1px_0px_0px_#1e293b]";
+      });
+    }
+
+    function getSelectedBulkVolunteers() {
+      return Array.from(document.querySelectorAll(".bulk-checkout-checkbox:checked")).map(cb => ({
+        l1: cb.dataset.l1 || "",
+        l2: cb.dataset.l2 || "",
+        l3: cb.dataset.l3 || "",
+        name: cb.dataset.name || ""
+      }));
+    }
+    function updateClearSelectionBtnState() {
+      const clearBtn = document.getElementById("btn-clear-selection");
+      if (!clearBtn) return;
+      clearBtn.disabled = document.querySelectorAll(".bulk-checkout-checkbox:checked").length === 0;
+    }
+    function clearBulkSelection() {
+      document.querySelectorAll(".bulk-checkout-checkbox").forEach(cb => cb.checked = false);
+      updateClearSelectionBtnState();
+    }
+    function toggleVolunteerRowCheckbox(event, liEl) {
+      const cb = liEl.querySelector(".bulk-checkout-checkbox");
+      if (!cb || cb.disabled) return;
+      if (event && event.target === cb) { updateClearSelectionBtnState(); return; }
+      cb.checked = !cb.checked;
+      updateClearSelectionBtnState();
+    }
+
+    function refreshActiveVolunteers() {
+      const icon = document.getElementById("refresh-icon");
+      if (icon) icon.classList.add("rotate-180");
+      setTimeout(() => { if (icon) icon.classList.remove("rotate-180"); }, 500);
+
+      const list = getActiveStore();
+      const ul = document.getElementById("active-list");
+      const bulkBtn = document.getElementById("btn-bulk-checkout");
+      if (!ul) return;
+
+      if (!list.length) {
+        ul.innerHTML = '<li class="py-4 text-slate-400 text-center text-sm">💤小義工下班中</li>';
+        if (bulkBtn) bulkBtn.disabled = true;
+        updateClearSelectionBtnState();
+        return;
+      }
+      if (bulkBtn) bulkBtn.disabled = false;
+
+      ul.innerHTML = list.map(v => `
+        <li onclick="toggleVolunteerRowCheckbox(event, this)" class="py-3 px-3 my-1 flex justify-between items-center gap-2 text-base rounded-xl transition-all w-full overflow-hidden cursor-pointer select-none bg-transparent border border-transparent">
+          <div class="font-medium text-slate-700 flex items-center gap-1.5 min-w-0">
+            <span class="truncate">${escapeHtml(v.name)}</span>
+            <span class="text-xs text-slate-400 shrink-0">(${escapeHtml(v.l3)})</span>
+          </div>
+          <div class="flex items-center gap-2.5 shrink-0">
+            <div class="text-xs bg-emerald-50 text-emerald-700 border border-emerald-100 px-2 py-1 rounded-md font-medium whitespace-nowrap">${escapeHtml(v.checkinTime)} 簽到</div>
+            <input type="checkbox" class="bulk-checkout-checkbox accent-rose-600 w-5 h-5 cursor-pointer shrink-0 rounded"
+              data-l1="${escapeHtml(v.l1)}" data-l2="${escapeHtml(v.l2)}" data-l3="${escapeHtml(v.l3)}" data-name="${escapeHtml(v.name)}"
+              onchange="updateClearSelectionBtnState()">
+          </div>
+        </li>
+      `).join("");
+      updateClearSelectionBtnState();
+    }
+
+    function toggleExportGroupSelect() {
+      const sortSel = document.getElementById("export-sort");
+      const groupWrapper = document.getElementById("export-group-wrapper");
+      if (!sortSel || !groupWrapper) return;
+      groupWrapper.classList.toggle("hidden", sortSel.value !== "group_desc");
+    }
+
+    function exportAllHours() {
+      const logs = getLogsStore();
+      const rows = [["分類", "所屬/大分類", "團體/小分類", "人物", "組別", "備註", "時數"]].concat(
+        logs.map(l => [l.l1, l.l2, l.l3, l.name, l.group, l.note || "", l.hours || 0])
+      );
       const csv = "\uFEFF" + rows.map(r => r.map(c => `"${String(c ?? "").replace(/"/g, '""')}"`).join(",")).join("\r\n");
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "應援打卡體驗紀錄.csv";
+      a.download = "時數統計_demo.csv";
+      document.body.appendChild(a);
       a.click();
+      document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      document.getElementById("export-status-box").textContent = "✅ 已下載本機 CSV";
-    }
-
-    function resetDemoState() {
-      localStorage.removeItem(STORAGE_ACTIVE_KEY);
-      localStorage.removeItem(STORAGE_LOG_KEY);
-      seedInitialActiveIfEmpty();
-      refreshActiveList();
-      showAlert("♻️ 已重設你的本機體驗紀錄！", "warning");
-    }
-
-    function selectGroup(name) {
-      selectedGroup = name;
-      document.querySelectorAll(".group-btn").forEach(btn => {
-        const active = btn.textContent.trim() === name;
-        btn.className = active
-          ? "group-btn bg-pink-500 text-white border-2 border-[#1e293b] font-bold py-2 px-3 rounded-xl text-base shadow-[2px_2px_0px_0px_#1e293b]"
-          : "group-btn bg-slate-100 text-slate-700 border-2 border-[#1e293b] font-bold py-2 px-3 rounded-xl text-base shadow-[2px_2px_0px_0px_#1e293b]";
-      });
-    }
-    function setNotePreset(t) { document.getElementById("input-note").value = t; }
-    function resetForm() {
-      ["select-l1", "select-l2", "select-l3", "select-l4"].forEach((id, i) => {
-        const el = document.getElementById(id);
-        el.value = "";
-        if (i > 0) el.disabled = true;
-      });
-      document.getElementById("input-note").value = "";
-      selectedGroup = "";
-      document.querySelectorAll(".group-btn").forEach(btn => {
-        btn.className = "group-btn bg-slate-100 text-slate-700 border-2 border-[#1e293b] font-bold py-2 px-3 rounded-xl text-base shadow-[2px_2px_0px_0px_#1e293b]";
-      });
-    }
-    function toggleHoursSidebar() {
-      document.getElementById("export-sidebar").classList.add("-translate-x-full");
-      document.getElementById("hours-sidebar").classList.toggle("-translate-x-full");
-    }
-    function toggleExportSidebar() {
-      document.getElementById("hours-sidebar").classList.add("-translate-x-full");
-      document.getElementById("export-sidebar").classList.toggle("-translate-x-full");
-    }
-    function toggleAllQueryGroups(m) { document.querySelectorAll(".query-group-item").forEach(el => el.checked = m.checked); }
-    function checkGroupAllState() {
-      const items = Array.from(document.querySelectorAll(".query-group-item"));
-      document.getElementById("query-group-all").checked = items.every(el => el.checked);
-    }
-    function openReportModal() { document.getElementById("report-modal").classList.remove("hidden"); }
-    function closeReportModal() { document.getElementById("report-modal").classList.add("hidden"); }
-    function showAlert(msg, type) {
-      const box = document.getElementById("alert-box");
-      box.textContent = msg;
-      box.className = "p-4 rounded-xl mb-4 text-center font-semibold text-base border transition-all " + (
-        type === "success" ? "bg-emerald-50 text-emerald-800 border-emerald-200" :
-        type === "warning" ? "bg-amber-50 text-amber-800 border-amber-200" :
-        "bg-rose-50 text-rose-800 border-rose-200"
-      );
-    }
-    function escapeHtml(s) {
-      return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-    }
-    function startClock() {
-      const tick = () => { document.getElementById("live-clock").textContent = new Date().toLocaleString("zh-TW", { hour12: false }); };
-      tick();
-      setInterval(tick, 1000);
-    }
-    document.addEventListener("click", e => {
-      const pop = document.getElementById("group-switch-popover");
-      const btn = document.getElementById("btn-switch-group");
-      if (pop && !pop.classList.contains("hidden") && !pop.contains(e.target) && e.target !== btn) {
-        pop.classList.add("hidden");
+      const statusBox = document.getElementById("export-status-box");
+      if (statusBox) {
+        statusBox.className = "mb-3 p-2.5 bg-emerald-50 border-2 border-emerald-300 rounded-xl font-bold text-emerald-800 text-center text-sm";
+        statusBox.innerHTML = "✅已開始下載：時數統計_demo.csv";
       }
+    }
+
+    function toggleGroupSwitchPopover(event) {
+      if (event) { event.preventDefault(); event.stopPropagation(); }
+      const popover = document.getElementById("group-switch-popover");
+      const btn = document.getElementById("btn-switch-group");
+      if (!popover || !btn || btn.disabled) return;
+      if (getSelectedBulkVolunteers().length === 0) {
+        closeGroupSwitchPopover();
+        showAlert("⚠️請先在上班中小義工名單中勾選要切換組別的人！", "warning");
+        return;
+      }
+      popover.classList.toggle("hidden");
+    }
+    function closeGroupSwitchPopover() {
+      const popover = document.getElementById("group-switch-popover");
+      if (popover && !popover.classList.contains("hidden")) popover.classList.add("hidden");
+    }
+    function confirmSwitchGroup(targetGroup) {
+      const selected = getSelectedBulkVolunteers();
+      closeGroupSwitchPopover();
+      if (!selected.length) return;
+      const keySet = new Set(selected.map(s => `${s.l1}||${s.l2}||${s.l3}||${s.name}`));
+      const messages = [];
+      const updated = getActiveStore().map(v => {
+        const key = `${v.l1}||${v.l2}||${v.l3}||${v.name}`;
+        if (keySet.has(key)) {
+          messages.push(`🔄【${v.name}】已由「${v.group || "未填"}」切換至「${targetGroup}」`);
+          return { ...v, group: targetGroup };
+        }
+        return v;
+      });
+      setActiveStore(updated);
+      showAlert(messages, "success");
+      clearBulkSelection();
+      refreshActiveVolunteers();
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    document.addEventListener("click", function(e) {
+      const popover = document.getElementById("group-switch-popover");
+      const btn = document.getElementById("btn-switch-group");
+      if (!popover || popover.classList.contains("hidden")) return;
+      if (!popover.contains(e.target) && (!btn || !btn.contains(e.target))) closeGroupSwitchPopover();
+    });
+    document.addEventListener("keydown", function(e) {
+      if (e.key === "Escape") closeGroupSwitchPopover();
     });
   </script>
 </body>
