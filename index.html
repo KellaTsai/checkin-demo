@@ -494,38 +494,38 @@
     <div class="bg-white rounded-3xl border-2 border-[#1e293b] p-6 max-w-lg w-full max-h-[90vh] flex flex-col overflow-hidden" style="box-shadow: 8px 8px 0px 0px #1e293b;">
       <div class="text-center pb-3 border-b-2 border-slate-100 shrink-0">
         <div class="text-4xl mb-1.5">🙇‍♀️</div>
-        <h2 class="text-xl font-extrabold text-slate-800">開始體驗前，先讓我疊個甲！</h2>
-        <p class="text-xs font-bold text-slate-400 mt-1">請看完並勾選以下每一項，才能進入系統開始玩唷～</p>
+        <h2 class="text-xl font-extrabold text-slate-800">開始體驗前，請先稍微聽一下作者的卑微請求……</h2>
+        <p class="text-xs font-bold text-slate-400 mt-1">進入系統前請先閱讀並確認以下每一項，祝您體驗愉快！</p>
       </div>
 
       <div class="overflow-y-auto custom-scrollbar py-4 pr-1 space-y-4">
         <!-- 作者原文疊甲區 -->
         <div class="bg-amber-50/90 border-2 border-[#1e293b] rounded-2xl p-4 text-sm leading-relaxed text-slate-700 font-semibold" style="box-shadow: 3px 3px 0px 0px #1e293b;">
-          <p class="mb-2">由於本人見識短淺，對表中大部分的人都不熟悉，是花了很多時間上網一一查詢做出來的資料，目的單純只是希望引發各位的興趣沒有別的居心。</p>
-          <p class="mb-2">如果有疏漏或錯誤或任何讓你覺得被冒犯，請寫信或 IG 罵我就好，我會誠懇地向你道歉（我的聯絡方式都在右下角「故障回報」那邊）。</p>
-          <p>請不要把我掛上國是中山或脆，求求了😭 我俗辣脆弱敏感玻璃心會嚇哭，會一個月吃不下飯睡不著覺嗚嗚嗚嗚嗚嗚。</p>
+          <p class="mb-2">由於本人見識短淺，對名單中大部分的人都不熟悉，是花了很多時間上網一一查詢做出來的資料，目的單純只是希望引發各位的興趣，沒有別的居心。</p>
+          <p class="mb-2">如果有疏漏或錯誤或任何讓你覺得被冒犯（或單純覺得很解），請寫信或IG罵我就好，我會誠懇地向你道歉（我的聯絡方式都在右下角「故障回報」那邊）。</p>
+          <p>如果要罵我的話請不要把我掛上國是中山或脆，求求了😭我俗辣脆弱敏感玻璃心會嚇哭，會一個月吃不下飯睡不著覺嗚嗚嗚嗚嗚嗚😭😭😭（如果是要誇獎的話可以直接發上去，作者看到會很開心）</p>
         </div>
 
         <!-- 逐條勾選清單 -->
         <div class="space-y-2.5 text-sm font-bold text-slate-800">
           <label class="flex items-start gap-3 p-3 bg-slate-50 hover:bg-slate-100 border-2 border-[#1e293b] rounded-xl cursor-pointer select-none transition-all duration-100" style="box-shadow: 2px 2px 0px 0px #1e293b;">
             <input type="checkbox" class="disclaimer-checkbox mt-0.5" onchange="updateDisclaimerState()">
-            <span class="leading-snug">我知道不管是系統還是名單，都是作者花了很多時間上網查詢整理出來的心血結晶。</span>
+            <span class="leading-snug">我理解不管是系統還是名單，都是作者花了很多時間和精力才做出來的心血結晶。</span>
           </label>
 
           <label class="flex items-start gap-3 p-3 bg-slate-50 hover:bg-slate-100 border-2 border-[#1e293b] rounded-xl cursor-pointer select-none transition-all duration-100" style="box-shadow: 2px 2px 0px 0px #1e293b;">
             <input type="checkbox" class="disclaimer-checkbox mt-0.5" onchange="updateDisclaimerState()">
-            <span class="leading-snug">如果發現疏漏、錯誤或任何感覺被冒犯的地方，我會優先寫信或 IG 直接找作者講，而不會把作者掛上國是中山或脆。</span>
+            <span class="leading-snug">如果發現疏漏、錯誤或任何感覺被冒犯或覺得很解的地方，我會優先寫信或IG直接找作者講，而不會直接把作者掛上國是中山或脆。</span>
           </label>
 
           <label class="flex items-start gap-3 p-3 bg-slate-50 hover:bg-slate-100 border-2 border-[#1e293b] rounded-xl cursor-pointer select-none transition-all duration-100" style="box-shadow: 2px 2px 0px 0px #1e293b;">
             <input type="checkbox" class="disclaimer-checkbox mt-0.5" onchange="updateDisclaimerState()">
-            <span class="leading-snug">我知道作者很需要情緒價值，所以如果覺得這個系統好玩的話，會不吝於給作者誇獎和支持。</span>
+            <span class="leading-snug">我知道作者很需要情緒價值，所以如果覺得這個系統很好，會不吝於給作者誇獎和支持。</span>
           </label>
 
           <label class="flex items-start gap-3 p-3 bg-slate-50 hover:bg-slate-100 border-2 border-[#1e293b] rounded-xl cursor-pointer select-none transition-all duration-100" style="box-shadow: 2px 2px 0px 0px #1e293b;">
             <input type="checkbox" class="disclaimer-checkbox mt-0.5" onchange="updateDisclaimerState()">
-            <span class="leading-snug">我知道作者俗辣脆弱敏感又玻璃心，所以如果不喜歡的話會噴小力一點（求不要嚇哭作者🙏）。</span>
+            <span class="leading-snug">我知道作者俗辣脆弱敏感又玻璃心，所以如果不喜歡的話會噴小力一點。</span>
           </label>
         </div>
       </div>
@@ -900,7 +900,7 @@
       if (!btn) return;
       if (checked === total) {
         btn.disabled = false;
-        btn.innerText = '開始體驗系統 ✨';
+        btn.innerText = '✨開始體驗系統✨';
       } else {
         btn.disabled = true;
         btn.innerText = `請先勾選全部項目（${checked}/${total}）`;
