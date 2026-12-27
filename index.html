@@ -889,10 +889,20 @@
     let isWarmingUp = false;
 
     window.onload = async function() {
+      checkDisclaimerCache(); // 新增這行：載入時先檢查有沒有確認過
       startClock();
       refreshActiveVolunteers();
       await loadRosterData();
     };
+
+    function checkDisclaimerCache() {
+      const savedAt = parseInt(localStorage.getItem(STORAGE_DISCLAIMER_KEY) || '0', 10);
+      if (savedAt && (Date.now() - savedAt) < DISCLAIMER_TTL_MS) {
+        const modal = document.getElementById('disclaimer-modal');
+        if (modal) modal.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+      }
+    }
 
     // 🛡️ 進場前疊甲勾選驗證
     function updateDisclaimerState() {
@@ -914,6 +924,8 @@
       const boxes = document.querySelectorAll('.disclaimer-checkbox');
       const allChecked = Array.from(boxes).every(cb => cb.checked);
       if (!allChecked) return;
+    
+      localStorage.setItem(STORAGE_DISCLAIMER_KEY, String(Date.now()));
       const modal = document.getElementById('disclaimer-modal');
       if (modal) modal.classList.add('hidden');
       document.body.classList.remove('overflow-hidden');
