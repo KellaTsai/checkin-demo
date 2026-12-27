@@ -192,6 +192,36 @@
       pointer-events: none !important;
     }
 
+    /* 進場同意確認按鈕 */
+    #btn-enter-demo {
+      background: #34d399 !important;
+      color: #000000 !important;
+      border: 2px solid #1e293b !important;
+      border-radius: 14px !important;
+      padding: 0.75rem 1.25rem !important;
+      font-size: 1.05rem !important;
+      font-weight: 800 !important;
+      box-shadow: 0px 4px 0px 0px #065f46, 3px 6px 0px 0px #1e293b !important;
+      transform: translateY(-1px);
+      transition: all 0.12s ease !important;
+    }
+    #btn-enter-demo:hover:not(:disabled) {
+      background: #10b981 !important;
+      transform: translateY(-2px);
+      box-shadow: 0px 5px 0px 0px #065f46, 3px 7px 0px 0px #1e293b !important;
+    }
+    #btn-enter-demo:active:not(:disabled) {
+      transform: translateY(2px) !important;
+      box-shadow: 0px 0px 0px 0px #065f46, 1px 2px 0px 0px #1e293b !important;
+    }
+    #btn-enter-demo:disabled {
+      background: #e2e8f0 !important;
+      color: #64748b !important;
+      box-shadow: 0px 2px 0px 0px #94a3b8, 2px 3px 0px 0px #1e293b !important;
+      cursor: not-allowed !important;
+      transform: none !important;
+    }
+
     /* 6-2. 一鍵下班按鈕 */
     #btn-bulk-checkout {
       background: #facc15 !important;
@@ -331,8 +361,8 @@
 
     /* 8. 自訂 UI 彈窗遮罩樣式 */
     .modal-backdrop {
-      background-color: rgba(30, 41, 59, 0.4);
-      backdrop-filter: blur(2px);
+      background-color: rgba(30, 41, 59, 0.45);
+      backdrop-filter: blur(3px);
     }
 
     #btn-confirm-bulk-checkout {
@@ -451,9 +481,62 @@
       background-color: #e11d48 !important;
       box-shadow: 0px 1.5px 0px 0px #9f1239, 1.5px 2px 0px 0px #1e293b !important;
     }
+    .disclaimer-checkbox:checked {
+      background-color: #10b981 !important;
+      box-shadow: 0px 1.5px 0px 0px #065f46, 1.5px 2px 0px 0px #1e293b !important;
+    }
   </style>
 </head>
-<body class="bg-slate-50 custom-scrollbar">
+<body class="bg-slate-50 custom-scrollbar overflow-hidden">
+
+  <!-- 🛡️ 進場前強制閱讀與勾選疊甲彈窗 -->
+  <div id="disclaimer-modal" class="fixed inset-0 z-[100] flex items-center justify-center p-4 modal-backdrop">
+    <div class="bg-white rounded-3xl border-2 border-[#1e293b] p-6 max-w-lg w-full max-h-[90vh] flex flex-col overflow-hidden" style="box-shadow: 8px 8px 0px 0px #1e293b;">
+      <div class="text-center pb-3 border-b-2 border-slate-100 shrink-0">
+        <div class="text-4xl mb-1.5">🙇‍♀️</div>
+        <h2 class="text-xl font-extrabold text-slate-800">開始體驗前，先讓我疊個甲！</h2>
+        <p class="text-xs font-bold text-slate-400 mt-1">請看完並勾選以下每一項，才能進入系統開始玩唷～</p>
+      </div>
+
+      <div class="overflow-y-auto custom-scrollbar py-4 pr-1 space-y-4">
+        <!-- 作者原文疊甲區 -->
+        <div class="bg-amber-50/90 border-2 border-[#1e293b] rounded-2xl p-4 text-sm leading-relaxed text-slate-700 font-semibold" style="box-shadow: 3px 3px 0px 0px #1e293b;">
+          <p class="mb-2">由於本人見識短淺，對表中大部分的人都不熟悉，是花了很多時間上網一一查詢做出來的資料，目的單純只是希望引發各位的興趣沒有別的居心。</p>
+          <p class="mb-2">如果有疏漏或錯誤或任何讓你覺得被冒犯，請寫信或 IG 罵我就好，我會誠懇地向你道歉（我的聯絡方式都在右下角「故障回報」那邊）。</p>
+          <p>請不要把我掛上國是中山或脆，求求了😭 我俗辣脆弱敏感玻璃心會嚇哭，會一個月吃不下飯睡不著覺嗚嗚嗚嗚嗚嗚。</p>
+        </div>
+
+        <!-- 逐條勾選清單 -->
+        <div class="space-y-2.5 text-sm font-bold text-slate-800">
+          <label class="flex items-start gap-3 p-3 bg-slate-50 hover:bg-slate-100 border-2 border-[#1e293b] rounded-xl cursor-pointer select-none transition-all duration-100" style="box-shadow: 2px 2px 0px 0px #1e293b;">
+            <input type="checkbox" class="disclaimer-checkbox mt-0.5" onchange="updateDisclaimerState()">
+            <span class="leading-snug">我知道不管是系統還是名單，都是作者花了很多時間上網查詢整理出來的心血結晶。</span>
+          </label>
+
+          <label class="flex items-start gap-3 p-3 bg-slate-50 hover:bg-slate-100 border-2 border-[#1e293b] rounded-xl cursor-pointer select-none transition-all duration-100" style="box-shadow: 2px 2px 0px 0px #1e293b;">
+            <input type="checkbox" class="disclaimer-checkbox mt-0.5" onchange="updateDisclaimerState()">
+            <span class="leading-snug">如果發現疏漏、錯誤或任何感覺被冒犯的地方，我會優先寫信或 IG 直接找作者講，而不會把作者掛上國是中山或脆。</span>
+          </label>
+
+          <label class="flex items-start gap-3 p-3 bg-slate-50 hover:bg-slate-100 border-2 border-[#1e293b] rounded-xl cursor-pointer select-none transition-all duration-100" style="box-shadow: 2px 2px 0px 0px #1e293b;">
+            <input type="checkbox" class="disclaimer-checkbox mt-0.5" onchange="updateDisclaimerState()">
+            <span class="leading-snug">我知道作者很需要情緒價值，所以如果覺得這個系統好玩的話，會不吝於給作者誇獎和支持。</span>
+          </label>
+
+          <label class="flex items-start gap-3 p-3 bg-slate-50 hover:bg-slate-100 border-2 border-[#1e293b] rounded-xl cursor-pointer select-none transition-all duration-100" style="box-shadow: 2px 2px 0px 0px #1e293b;">
+            <input type="checkbox" class="disclaimer-checkbox mt-0.5" onchange="updateDisclaimerState()">
+            <span class="leading-snug">我知道作者俗辣脆弱敏感又玻璃心，所以如果不喜歡的話會噴小力一點（求不要嚇哭作者🙏）。</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="pt-3 border-t-2 border-slate-100 shrink-0">
+        <button type="button" id="btn-enter-demo" onclick="closeDisclaimerModal()" class="w-full" disabled>
+          請先勾選全部項目（0/4）
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- 螢幕左上角常駐的「展開查詢側欄」直向按鈕 -->
   <button type="button" onclick="toggleHoursSidebar()" class="fixed top-6 left-0 z-40 bg-blue-100 hover:bg-blue-200 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 text-blue-900 font-extrabold py-4 px-2.5 rounded-r-2xl border-2 border-[#1e293b] shadow-[4px_4px_0px_0px_#1e293b] hover:shadow-[4px_6px_0px_0px_#1e293b] active:shadow-[2px_2px_0px_0px_#1e293b] transition-all duration-150 flex flex-col items-center gap-2 tracking-widest">
@@ -505,7 +588,7 @@
     </div>
   </div>
 
-  <!-- 左側可展開/收合的匯出時數側欄 (Drawer) - 完整還原原版格式與選項 -->
+  <!-- 左側可展開/收合的匯出時數側欄 (Drawer) -->
   <div id="export-sidebar" class="fixed top-0 left-0 h-full w-80 bg-white border-r-2 border-[#1e293b] z-50 transform -translate-x-full transition-transform duration-300 ease-in-out p-5 flex flex-col justify-between overflow-y-auto custom-scrollbar shadow-[6px_0px_0px_0px_#1e293b]">
     <div>
       <div class="flex items-center justify-between mb-3 border-b-2 border-slate-100 pb-3">
@@ -731,7 +814,7 @@
     </div>
   </div>
 
-  <!-- 🛠️ 故障回報彈窗 - 完整還原原版內容 -->
+  <!-- 🛠️ 故障回報彈窗 -->
   <div id="report-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 modal-backdrop">
     <div class="bg-white rounded-2xl border-2 border-[#1e293b] p-6 max-w-sm w-full transition-all duration-200" style="box-shadow: 6px 6px 0px 0px #1e293b;">
       <div class="text-center">
@@ -739,7 +822,6 @@
         <h3 class="text-xl font-extrabold text-slate-800 mb-2">系統故障回報</h3>
         <p class="text-slate-600 text-sm font-medium mb-4">若打卡系統遇到問題或異常，請聯絡：</p>
 
-        <!-- 聯絡資訊區塊 -->
         <div class="bg-slate-50 border-2 border-[#1e293b] rounded-xl p-4 text-left font-semibold text-slate-700 text-sm space-y-2 mb-6" style="box-shadow: 2px 2px 0px 0px #1e293b;">
           <div>👤<strong>製作：</strong>128屆圖書館小義工資媒網宣 蔡沅容</div>
           <div>📱<strong>IG：</strong><a href="https://instagram.com/pass.ion_0906" target="_blank" class="text-blue-600 underline font-bold">@pass.ion_0906</a></div>
@@ -754,7 +836,7 @@
     </div>
   </div>
 
-  <!-- ⚡ 修復打卡卡頓彈窗 - 完整還原原版內容 -->
+  <!-- ⚡ 修復打卡卡頓彈窗 -->
   <div id="warmup-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 modal-backdrop">
     <div class="bg-white rounded-2xl border-2 border-[#1e293b] p-6 max-w-sm w-full transition-all duration-200" style="box-shadow: 6px 6px 0px 0px #1e293b;">
       <div class="text-center">
@@ -808,6 +890,31 @@
       refreshActiveVolunteers();
       await loadRosterData();
     };
+
+    // 🛡️ 進場前疊甲勾選驗證
+    function updateDisclaimerState() {
+      const boxes = document.querySelectorAll('.disclaimer-checkbox');
+      const total = boxes.length;
+      const checked = Array.from(boxes).filter(cb => cb.checked).length;
+      const btn = document.getElementById('btn-enter-demo');
+      if (!btn) return;
+      if (checked === total) {
+        btn.disabled = false;
+        btn.innerText = '開始體驗系統 ✨';
+      } else {
+        btn.disabled = true;
+        btn.innerText = `請先勾選全部項目（${checked}/${total}）`;
+      }
+    }
+
+    function closeDisclaimerModal() {
+      const boxes = document.querySelectorAll('.disclaimer-checkbox');
+      const allChecked = Array.from(boxes).every(cb => cb.checked);
+      if (!allChecked) return;
+      const modal = document.getElementById('disclaimer-modal');
+      if (modal) modal.classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
 
     function parseCsvText(text) {
       const rows = [];
@@ -878,7 +985,7 @@
       const s4 = document.getElementById('select-l4');
       if (!s1) return;
 
-      s1.innerHTML = '<option value="">-- 請選擇領域 --</option>';
+      s1.innerHTML = '<option value="">-- 請選擇醬滷 --</option>';
       s2.innerHTML = '<option value="">-- 請先選擇上一層 --</option>';
       s3.innerHTML = '<option value="">-- 請先選擇上一層 --</option>';
       s4.innerHTML = '<option value="">-- 請先選擇上一層 --</option>';
@@ -1352,7 +1459,6 @@
       else groupWrapper.classList.add('hidden');
     }
 
-    // 📥 匯出時數按鈕：保留 .xlsx 與 .csv 選項，按下後顯示成發體驗版提示
     function exportAllHours() {
       const statusBox = document.getElementById('export-status-box');
       const msg = '此為成發體驗版，不提供匯出時數功能';
