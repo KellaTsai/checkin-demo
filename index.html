@@ -485,7 +485,24 @@
       background-color: #10b981 !important;
       box-shadow: 0px 1.5px 0px 0px #065f46, 1.5px 2px 0px 0px #1e293b !important;
     }
+
+    /* 已確認過就直接隱藏彈窗，連閃一下都不會 */
+    html.disclaimer-accepted #disclaimer-modal {
+      display: none !important;
+    }
+    html.disclaimer-accepted body {
+      overflow: auto !important;
+    }
   </style>
+  <script>
+  try {
+      const savedAt = parseInt(localStorage.getItem("lib_demo_disclaimer_agreed_at_v1") || '0', 10);
+      const TTL_MS = 24 * 60 * 60 * 1000; // 跟下面一樣維持 24 小時（要改兩邊一起改）
+      if (savedAt && (Date.now() - savedAt) < TTL_MS) {
+        document.documentElement.classList.add('disclaimer-accepted');
+      }
+    } catch (_) {}
+  </script>
 </head>
 <body class="bg-slate-50 custom-scrollbar overflow-hidden">
 
@@ -929,6 +946,7 @@
       const modal = document.getElementById('disclaimer-modal');
       if (modal) modal.classList.add('hidden');
       document.body.classList.remove('overflow-hidden');
+      document.documentElement.classList.add('disclaimer-accepted');
     }
 
     function parseCsvText(text) {
