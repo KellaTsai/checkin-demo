@@ -880,6 +880,8 @@
 
     const STORAGE_ACTIVE_KEY = "lib_demo_active_v1";
     const STORAGE_LOG_KEY    = "lib_demo_logs_v1";
+    const STORAGE_DISCLAIMER_KEY = "lib_demo_disclaimer_agreed_at_v1";
+    const DISCLAIMER_TTL_MS = 6 * 60 * 60 * 1000; // 24 小時內不再顯示（想改 7 天就寫 7 * 24 * 60 * 60 * 1000）
     const GROUP_ORDER = ['流通櫃台組', '自主學習組', '書展組', '國際交流組', '校史室組', '資媒網宣組'];
 
     let rawData = {};
